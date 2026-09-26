@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/*
+  kotoba.css
+  Layar belajar kosakata (kotoba.html). Sebelumnya font raksasa (kata 70px,
+  soal 75px) dan .card dipaksa min-height 380px -- membuat banyak ruang
+  kosong di layar HP. Dirombak jadi kartu flashcard yang kompak dan
+  mengikuti token dari design-tokens.css supaya konsisten dengan halaman lain.
+*/
+
+:root {
+    --primary-color: var(--md-primary, #608a2d);
+    --primary-hover: var(--md-primary-hover, #507a1c);
+    --success-color: var(--md-success, #28a745);
+    --danger-color: var(--md-danger, #dc3545);
+    --warning-color: var(--md-warning, #ffc107);
+    --text-color: var(--md-on-surface, #333);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  /* 
+     Kompensasi jarak atas sebesar tinggi Topbar (56px) 
+     ditambah dengan area aman perangkat mobile (safe-area-inset-top) 
+     dan jarak padding default (16px).
+  */
+  padding: calc(56px + env(safe-area-inset-top, 0px) + 16px) 16px 16px 16px;
+  background: var(--md-background, #F8FAFC); /* Diganti ke terang default */
+  color: var(--md-on-surface, #0F172A);
+  overflow-x: hidden;
+}
+
+
+/* =========================
+   JUDUL
+========================= */
+
+h1 {
+  color: var(--md-on-surface, #0F172A);
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* =========================
+   MENU TAB / NAVIGASI
+   Segmented tab kecil, tidak terkunci gelap lagi pada mode terang.
+========================= */
+.menu {
+    display: flex;
+    background-color: var(--md-surface-variant, #F1F5F9); /* Diubah ke warna terang default */
+    border: 1px solid var(--md-outline, #E2E8F0);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 24px;
+    gap: 4px; /* Jarak halus antar tab */
+}
+
+.menu button {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--md-on-surface-variant, #475569); /* Teks abu-abu gelap default terang */
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative; /* Diperlukan untuk menaruh garis pemisah */
+}
+
+/* Efek ketika tab diarahkan oleh kursor (hover) */
+.menu button:hover {
+    color: var(--md-on-surface, #0F172A);
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Gaya saat tab AKTIF / terpilih */
+.menu button.active,
+.menu button[active] {
+    background-color: var(--md-primary, #0F172A) !important; /* Biru gelap default */
+    color: var(--md-on-primary, #ffffff) !important;
+}
+
+/* Garis pemisah tipis vertikal antar tab */
+.menu button:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -2px; /* Diposisikan tepat di antara tab */
+    top: 25%;
+    height: 50%; /* Garis vertikal elegan setengah tinggi tombol */
+    width: 1px;
+    background-color: var(--md-outline, #E2E8F0);
+    pointer-events: none;
+}
+
+/* Sembunyikan garis pemisah di dekat tab yang sedang aktif agar visualnya bersih */
+.menu button.active::after,
+.menu button.active + button::after {
+    background-color: transparent !important;
+}
+
+
+/* ========================================================
+   MEMBUAT TEKS PILIHAN PADA TAB LATIHAN MENJADI CENTER
+   ======================================================== */
+#optionsBox * {
+    text-align: center !important;
+    justify-content: center !important; /* Digunakan jika pilihan memakai sistem flexbox */
+    align-items: center !important;
+}
+/* =========================
+   CARD (ANTI SHIFT, TANPA RUANG KOSONG PAKSAAN)
+========================= */
+
+.card {
+  background: var(--md-surface, #ffffff); /* Latar belakang putih terang */
+  border-radius: var(--md-radius-md, 18px);
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--md-shadow-2);
+  animation: fadeIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; /* Selaras dengan home.css */
+  margin-bottom: 16px;
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+
+#hafalanBox {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  min-height: 330px;     /* Mengatur kotak menjadi lebih tinggi ke bawah (bisa Anda ubah nilainya) */
+  padding-top: 32px;     /* Menambah ruang kosong di atas teks */
+  padding-bottom: 40px;  /* Menambah ruang kosong di bawah teks */
+}
+
+#hafalanBox:hover {
+  box-shadow: var(--md-shadow-3);
+}
+
+#hafalanBox:active {
+  transform: scale(0.98);
+}
+
+/* Menyembunyikan tombol acak jika box hafalan sedang tidak aktif (.hidden) */
+#hafalanBox.hidden + .acak-container {
+    display: none !important;
+}
+
+
+.kotoba {
+  font-size: clamp(2.9rem, 8vw, 2.6rem);
+  color: var(--md-on-surface, #0F172A);
+  font-weight: 700;
+  word-break: break-word;
+  line-height: 1.15;
+}
+
+ruby rt {
+  font-size: 20px;
+  color: var(--md-on-surface-variant, #475569);
+}
+
+/* =========================
+   ARTI + PENJELASAN
+========================= */
+
+.arti {
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  color: var(--md-primary, #608a2d);
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.penjelasan {
+  font-size: 16px;
+  color: var(--md-on-surface-variant, #475569);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 8px;
+  line-height: 1.5;
+}
+
+/* =========================
+   KOTOBA LIST
+========================= */
+
+#kotobaListBox {
+  background: transparent;
+  padding: 0;
+  animation: fadeIn 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both; /* Selaras dengan home.css */
+}
+
+.kotoba-item {
+  background: var(--md-surface, #ffffff);
+  padding: 12px 14px;
+  border-radius: var(--md-radius-sm, 12px);
+  border-left: 3px solid var(--md-primary, #608a2d);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--md-shadow-1);
+}
+
+.kotoba-item ruby rt {
+  font-size: 12px;
+  color: var(--md-on-surface-variant, #475569);
+}
+
+.kotoba-item ruby {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--md-on-surface, #0F172A);
+}
+
+.kotoba-item .item-arti {
+  font-size: 14px;
+  color: var(--md-primary, #608a2d);
+  font-weight: 700;
+}
+
+.kotoba-item .item-desc {
+  font-size: 12px;
+  color: var(--md-on-surface-variant, #475569);
+  line-height: 1.4;
+}
+
+#listContainer {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#listContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+#listContainer::-webkit-scrollbar-thumb {
+  background: var(--md-primary, #608a2d);
+  border-radius: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--md-radius-sm, 12px);
+  border: 1px solid var(--md-outline, #E2E8F0);
+  background: var(--md-surface, #ffffff);
+  color: var(--md-on-surface, #0F172A);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.search-box input:focus {
+  outline: 2px solid var(--md-primary, #608a2d);
+}
+
+/* =========================
+   LATIHAN
+========================= */
+
+.info {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--md-on-surface-variant, #475569);
+}
+
+.question {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  color: var(--md-on-surface, #0F172A);
+  margin-bottom: 12px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.option {
+  width: 100%;
+  max-width: 420px;
+  margin: 6px auto;
+  padding: 13px 16px;
+  border: 1.5px solid var(--md-outline, transparent);
+  border-radius: var(--md-radius-sm, 12px);
+  background: var(--md-surface-variant, #F1F5F9); /* Diubah ke terang default */
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color .12s ease, background-color .12s ease;
+  color: var(--text-color);
+  font-weight: 600;
+  display: block;
+  text-align: left;
+}
+
+.option:hover {
+  border-color: var(--md-primary, #608a2d);
+}
+
+.correct {
+  background: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+  color: #fff;
+}
+
+.wrong {
+  background: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+  color: #fff;
+}
+
+/* =========================
+   RESULT BOX
+========================= */
+
+#resultBox h2 {
+  color: var(--md-primary, #608a2d);
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+
+#resultBox p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: var(--md-on-surface-variant, #475569);
+}
+
+#resultBox button {
+  margin-top: 18px;
+  background: var(--md-primary, #608a2d);
+  border: none;
+  color: white;
+  padding: 12px 22px;
+  border-radius: var(--md-radius-pill, 999px);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================
+   UTIL & ANIMATION
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(12px); /* Disamakan menjadi geser 12px ke atas */
+  } 
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* ==========================
+   TOMBOL KEMBALI (BACK BUTTON)
+   kotoba.html sudah menetralkan style ini lewat inline override untuk
+   layar latihan; nilai berikut jadi fallback yang tetap masuk akal kalau
+   dipakai di konteks lain (tidak lagi posisi fixed di titik kaku).
+========================== */
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--md-radius-pill, 999px);
+    background: var(--md-surface-variant, #E2E8F0); /* Diubah ke terang default */
+    color: var(--md-on-surface, #0F172A); /* Diubah ke terang default */
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .18s ease;
+}
+
+.btn-back::before {
+    content: "◀";
+    font-size: 11px;
+}
+
+.btn-back:hover {
+    background: var(--md-outline, #CBD5E1);
+}
+
+/* ==========================
+   RESPONSIVE (HP/ANDROID)
+========================== */
+
+@media (max-width: 480px) {
+    body {
+        padding-top: calc(56px + env(safe-area-inset-top, 0px) + 8px);
+        padding-right: 12px;
+        padding-bottom: 12px;
+        padding-left: 12px;
+    }
+
+    .menu button {
+        padding: 9px 6px;
+        font-size: 11px;
+    }
+
+    .card {
+        padding: 20px 16px;
+        min-height: 190px;
+    }
+}

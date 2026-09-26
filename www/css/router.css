@@ -1,0 +1,30 @@
+/*
+  router.css
+  Transisi fade ringan saat AppRouter mengganti isi #view-root.
+  Durasi sengaja pendek (120ms) -- animasi berat justru terasa lambat
+  di HP kelas menengah, bukan modern.
+*/
+
+#view-root {
+    animation-duration: .16s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+#view-root.view-fade-in {
+    animation-name: md-fade-in;
+}
+
+#view-root.view-fade-out {
+    animation-name: md-fade-out;
+}
+
+@keyframes md-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes md-fade-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}

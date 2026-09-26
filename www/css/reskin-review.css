@@ -1,0 +1,57 @@
+/*
+  reskin-review.css
+  Lapisan override MODE GELAP untuk result.html (review.css).
+  Mode terang tidak berubah. Struktur/ID elemen tidak disentuh, jadi
+  result.js tetap berjalan normal.
+*/
+
+[data-theme="dark"] .review-body {
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .score-summary-card {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.14);
+}
+
+[data-theme="dark"] .detail-box {
+    background: var(--md-surface);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .detail-box .detail-value { color: var(--md-on-surface); }
+[data-theme="dark"] .detail-box .detail-label { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] .category-analysis-section,
+[data-theme="dark"] .table-review-section {
+    background: var(--md-surface);
+}
+
+[data-theme="dark"] .category-analysis-section h3,
+[data-theme="dark"] .table-header-flex h3 {
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .section-desc { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] .bar-track { background: var(--md-surface-variant); }
+
+[data-theme="dark"] .table-responsive-wrapper {
+    background: var(--md-surface);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .styled-review-table th {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+}
+
+[data-theme="dark"] .styled-review-table td {
+    color: var(--md-on-surface);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .badge-filter {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+}

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Nihongo Partner</title>
+
+    <link rel="icon" type="image/png" href="iconweb.png" />
+
+    <link rel="stylesheet" href="css/topbar.css" />
+    <link rel="stylesheet" href="css/design-tokens.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/bottom-nav.css" />
+    <link rel="stylesheet" href="css/router.css" />
+    <link rel="stylesheet" href="css/native-safe-area.css" />
+
+    <link rel="stylesheet" href="css/kotoba.css" />
+    <link rel="stylesheet" href="css/reskin-kotoba.css" />
+    <link rel="stylesheet" href="css/reskin-dashboard.css" />
+    <link rel="stylesheet" href="css/reskin-profil.css" />
+
+    <style>
+      /* LOCK VIEWPORT: Mencegah pergeseran layar ke samping pada Android & iOS */
+      html,
+      body {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        position: relative !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* KONTAINER UTAMA SPA */
+      #view-root {
+        position: relative; /* Menjadi acuan koordinat bagi seluruh halaman SPA */
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box;
+
+        /* Menggeser seluruh halaman SPA secara global agar berada di bawah topbar */
+        margin-top: calc(16px + env(safe-area-inset-top, 0px) + 12px);
+      }
+
+      /* Mengamankan penataan bar chat global agar tetap presisi */
+      .chat-global-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+      }
+    </style>
+  </head>
+  <body class="md-page">
+    <!-- TOPBAR UTAMA -->
+    <header class="app-topbar">
+      <div class="topbar-left" id="topbar-left-content">
+        <img src="logoSSW.png" alt="Logo" class="topbar-logo" />
+        <h1 class="topbar-title">Nihongo Partner</h1>
+      </div>
+      <div class="topbar-right">
+        <a
+          href="chatai.html"
+          id="topbar-btn-chatai"
+          class="btn-topbar"
+          aria-label="ChatAI"
+          title="ChatAI"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="icon-kamus-line"
+          >
+            <path d="M12 8V4H8" />
+            <rect x="4" y="8" width="16" height="12" rx="2" />
+            <path d="M2 14h2M20 14h2" />
+            <path d="M9 13v2M15 13v2" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main id="view-root"></main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SCRIPT UTAMA -->
+    <script src="js/theme.js"></script>
+    <script src="js/native.js"></script>
+    <script src="js/updater.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/storage.js"></script>
+
+    <!-- Database Kamus (Persistent & Caching otomatis) -->
+    <script src="js/kamus-data-loader.js"></script>
+    <script src="js/home-search.js"></script>
+
+    <!-- Logika Modul Hafalan (Berbagi Resource SPA) -->
+    <script src="js/kotoba.js"></script>
+
+    <!-- ROUTER DAN VIEW SPA -->
+    <script src="js/router.js"></script>
+    <script src="js/bottom-nav.js"></script>
+    <script src="js/views/home-view.js"></script>
+    <script src="js/views/belajar-view.js"></script>
+    <script src="js/views/profil-view.js"></script>
+    <script src="js/views/obrolan-view.js"></script>
+    <script src="js/views/dashboard-view.js"></script>
+    <script src="js/views/kotoba-view.js"></script>
+
+    <!-- LOGIKA PENGAMAN STATUS OFFLINE -->
+    <script src="js/offline-handler.js"></script>
+
+    <script>
+      function handleTopbarBack() {
+        var route = window.AppRouter ? window.AppRouter.current() : null;
+
+        if (
+          route === "belajar" &&
+          window.BelajarView &&
+          window.BelajarView.isAtChapterDetail()
+        ) {
+          window.BelajarView.goBackToChapterList();
+          return;
+        }
+
+        window.AppRouter.navigate("home");
+      }
+
+      // ====================================================================
+      // FITUR NAVIGASI GESER (SWIPE GESTURE) UTK MENU UTAMA & MODUL BELAJAR SPA
+      // ====================================================================
+      function initSwipeNavigation() {
+        var startX = null;
+        var startY = null;
+        var threshold = 70; // Jarak minimal geser jari dalam piksel
+        var maxVerticalOffset = 50; // Deviasi vertikal maksimal agar tidak bentrok dengan scroll vertikal
+
+        // Kelompok rute 1: Menu Utama Aplikasi
+        var mainNavRoutes = ["obrolan", "home", "profil"];
+
+        // Kelompok rute 2: Modul Belajar Bidang Aktif (Tes, Belajar, Hafalan)
+        var studyNavRoutes = ["cbt", "belajar", "kamus"];
+
+        // Saring elemen interaktif agar tidak bentrok dengan input teks atau geser tabel lebar
+        var excludedTags = ["INPUT", "TEXTAREA", "SELECT", "BUTTON"];
+        var excludedClasses = [
+          "chat-bubble",
+          "chat-input-bar",
+          "chat-action-sheet",
+          "card-bidang",
+          "materi-table",
+        ];
+
+        function isExcluded(target) {
+          if (!target) return false;
+          if (excludedTags.includes(target.tagName)) return true;
+          for (var i = 0; i < excludedClasses.length; i++) {
+            if (target.closest("." + excludedClasses[i])) return true;
+          }
+          return false;
+        }
+
+        document.addEventListener(
+          "touchstart",
+          function (e) {
+            if (isExcluded(e.target)) return;
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+
+        document.addEventListener(
+          "touchend",
+          function (e) {
+            if (startX === null || startY === null) return;
+
+            var endX = e.changedTouches[0].clientX;
+            var endY = e.changedTouches[0].clientY;
+
+            var diffX = endX - startX;
+            var diffY = endY - startY;
+
+            // Validasi geser arah horizontal
+            if (
+              Math.abs(diffX) > threshold &&
+              Math.abs(diffY) < maxVerticalOffset
+            ) {
+              var currentRoute = window.AppRouter
+                ? window.AppRouter.current()
+                : null;
+
+              // Tentukan kelompok rute aktif yang sedang dibuka saat ini
+              var activeRoutes = null;
+              if (mainNavRoutes.includes(currentRoute)) {
+                activeRoutes = mainNavRoutes;
+              } else if (studyNavRoutes.includes(currentRoute)) {
+                activeRoutes = studyNavRoutes;
+              }
+
+              if (activeRoutes) {
+                var currentIndex = activeRoutes.indexOf(currentRoute);
+
+                if (diffX < 0) {
+                  // GESER KIRI (Jari bergerak dari kanan ke kiri -> buka menu selanjutnya)
+                  if (currentIndex < activeRoutes.length - 1) {
+                    window.AppRouter.navigate(activeRoutes[currentIndex + 1]);
+                  }
+                } else {
+                  // GESER KANAN (Jari bergerak dari kiri ke kanan -> buka menu sebelumnya)
+                  if (currentIndex > 0) {
+                    window.AppRouter.navigate(activeRoutes[currentIndex - 1]);
+                  }
+                }
+              }
+            }
+
+            startX = null;
+            startY = null;
+          },
+          { passive: true },
+        );
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        window.AppRouter.init();
+        initSwipeNavigation(); // Aktifkan pengenal gestur swipe saat halaman siap
+      });
+
+      function updateTopbarContent() {
+        var hash = window.location.hash;
+
+        var leftContent = document.getElementById("topbar-left-content");
+        if (!leftContent) return;
+
+        var isHome = hash === "" || hash === "#home";
+
+        var kamusBtn = document.getElementById("topbar-kamus-btn");
+        if (kamusBtn) {
+          kamusBtn.style.display = isHome ? "none" : "flex";
+        }
+
+        if (isHome) {
+          leftContent.innerHTML =
+            '<div class="topbar-search-box" id="topbarSearchBox">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+            '<input type="text" id="topbarSearchInput" placeholder="Cari kata di Kamus..." autocomplete="off" inputmode="search">' +
+            "</div>" +
+            '<div class="topbar-search-dropdown" id="topbarSearchDropdown"></div>';
+        } else if (hash === "#obrolan" || hash === "#profil") {
+          leftContent.innerHTML =
+            '<h1 class="topbar-title">' +
+            (hash === "#obrolan" ? "Obrolan" : "Pengaturan") +
+            "</h1>";
+        } else {
+          // Deteksi bidang aktif dari database penyimpanan
+          var activeCategory =
+            localStorage.getItem("activeCategory") ||
+            localStorage.getItem("examCategory") ||
+            localStorage.getItem("kotobaCategory");
+
+          var titles = {
+            pm: "Food & Beverage",
+            kaigo: "Care Worker",
+            n3: "JLPT N3",
+            n4: "JLPT N4",
+            jft: "JFT-Basic",
+          };
+
+          // Jika tidak ada bidang yang terpilih, default kembali ke nama aplikasi
+          var pageTitle = titles[activeCategory] || "Nihongo Partner";
+
+          var titleHtml = pageTitle
+            ? '<h1 class="topbar-title" id="topbarPageTitle" style="margin-left: 8px; flex-shrink: 0; max-width: 42vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: middle;">' +
+              pageTitle +
+              "</h1>"
+            : "";
+
+          leftContent.innerHTML =
+            '<button class="btn-topbar-back" onclick="handleTopbarBack()" aria-label="Depan">' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-kamus-line" style="width:24px; height:24px;">' +
+            '<line x1="19" y1="12" x2="5" y2="12"></line>' +
+            '<polyline points="12 19 5 12 12 5"></polyline>' +
+            "</svg>" +
+            "</button>" +
+            titleHtml;
+        }
+      }
+
+      window.addEventListener("hashchange", updateTopbarContent);
+      document.addEventListener("DOMContentLoaded", updateTopbarContent);
+    </script>
+  </body>
+</html>

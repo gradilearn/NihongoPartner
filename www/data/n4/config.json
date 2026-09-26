@@ -1,0 +1,44 @@
+{
+    "category": "n4",
+
+    "title": "日本語能力試験N4模擬試験",
+
+    "displayName": "JLPT N4",
+
+    "dashboardTitle": "日本語能力試験 N4",
+
+    "examHeader": "JLPT N4 Practice Exam",
+
+    "subtitle": "JLPT N4<br>Practice Exam",
+
+    "totalQuestions": 40, 
+
+    "durationMinutes": 70,
+
+    "passScore": 60,
+
+    "questionConfig": {
+        "moji_goi": 15,
+        "bunpou": 15,
+        "dokkai": 10
+    },
+
+    "categoryLabels": {
+        "moji_goi": "Huruf & Kosakata (文字・語彙)",
+        "bunpou": "Tata Bahasa (文法)",
+        "dokkai": "Pemahaman Membaca (読解)"
+    },
+
+    "questionFile": "data/n4/questions.json",
+
+    "theme": {
+        "primary": "#059669",
+        "background": "backgroundn4.png"
+    },
+
+    "examInfo": {
+        "language": "Japanese",
+        "level": "N4",
+        "type": "JLPT Simulation"
+    }
+}

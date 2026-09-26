@@ -1,0 +1,44 @@
+{
+    "category": "Care Worker (JP)",
+
+    "title": "介護技能評価試験（日本語版）",
+
+    "displayName": "Care Worker (JP)",
+
+    "dashboardTitle": "介護技能評価試験（日本語版）",
+
+    "examHeader": "Care Worker (JP)",
+
+    "subtitle": "Care Worker - Japanese Version",
+
+    "totalQuestions": 15,
+
+    "durationMinutes": 30,
+
+    "passScore": 70,
+
+    "questionConfig": {
+    "kaigo_no_kotoba": 5,
+    "kaigo_no_kaiwa_koekake": 5,
+    "kaigo_no_bunsho": 5
+    },
+
+    "categoryLabels": {
+    "kaigo_no_kotoba": "介護のことば (Kosakata Kaigo)",
+    "kaigo_no_kaiwa_koekake": "介護の会話・声かけ (Percakapan & Ucapan Kaigo)",
+    "kaigo_no_bunsho": "介護の文書 (Dokumen/Teks Kaigo)"
+    },
+
+    "questionFile": "data/kaigo_jp/questions.json",
+
+    "theme": {
+        "primary": "#1e293b"
+    },
+
+    "examInfo": {
+        "language": "Japanese",
+        "level": "SSW",
+        "type": "CBT Simulation",
+        "note": "PLACEHOLDER -- totalQuestions/durationMinutes masih disesuaikan untuk 10 soal contoh. Update setelah bank soal lengkap tersedia."
+    }
+}

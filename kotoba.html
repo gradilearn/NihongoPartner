@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Belajar Kotoba SSW</title>
+
+  <link rel="stylesheet" href="css/kotoba.css">
+</head>
+
+<body>
+    
+  <!-- TOPBAR UTAMA (Berada di luar view-root agar selalu menetap di setiap menu SPA) -->
+  <header class="app-topbar">
+    <div class="topbar-left">
+      <img src="logoSSW.png" alt="Logo" class="topbar-logo">
+      <h1 class="topbar-title">Partner Nihongo</h1>
+    </div>
+    <div class="topbar-right">
+      <a href="kotoba.html" class="btn-kamus">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Kamus</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <h1 id="kotobaTitle">Belajar Kotoba SSW</h1>
+
+    <div class="menu">
+      <button onclick="showHafalan()">HAFALAN</button>
+      <button onclick="startLatihan(true)">LATIHAN</button>
+      <button onclick="acakData()">ACAK</button>
+      <button onclick="showKotobaList()">LIST</button>
+    </div>
+
+    <!-- HAFALAN -->
+    <!-- Klik pada div ini untuk memicu fungsi Lihat Arti dan Next -->
+    <div id="hafalanBox" class="card" onclick="flashAction()">
+
+      <div class="kotoba" id="kotobaText"></div>
+
+      <div class="arti" id="artiText"></div>
+      <div class="penjelasan" id="penjelasanText"></div>
+
+    </div>
+
+    <!-- LATIHAN -->
+    <div id="latihanBox" class="card hidden">
+
+      <div class="info">
+        <b>Sesi:</b> <span id="sessionText">1</span>/5
+        |
+        <b>Soal:</b> <span id="questionNumber">1</span>/20
+      </div>
+
+      <div class="question" id="questionText"></div>
+
+      <div id="optionsBox"></div>
+
+    </div>
+    
+    <div id="kotobaListBox" class="hidden">
+      <div class="search-box" style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" placeholder="Cari kata atau arti..." onkeyup="filterKotoba()" 
+               style="width: 100%; padding: 12px; border-radius: 15px; border: none;">
+      </div>
+      <div id="listContainer" style="max-height: 500px; overflow-y: auto; display: grid; gap: 10px;">
+      </div>
+    </div>
+ 
+    <!-- HASIL -->
+    <div id="resultBox" class="card hidden">
+
+      <h2>Hasil Sesi</h2>
+
+      <p>Nilai: <span id="nilaiText"></span></p>
+      <p>Benar: <span id="benarText"></span></p>
+      <p>Salah: <span id="salahText"></span></p>
+
+      <button onclick="nextSession()">Lanjut</button>
+
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/kotoba.js"></script>
+
+  <!-- Tombol Kembali -->
+  <button id="btn-back" class="btn-back" onclick="goBack()">
+      Back
+  </button>
+
+</body>
+</html>

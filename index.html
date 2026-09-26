@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihongo Partner</title>
+
+    <link rel="icon" type="image/png" href="iconweb.png">
+
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <header class="hero">
+        <div class="hero-badge">Specified Skilled Worker Tests</div>
+        <h1>特定技能1号</h1>
+        <p>Choose the Specified Skilled Worker (SSW) simulation you want to practice!</p>
+    </header>
+
+    <main class="simulation-grid">
+
+        <section class="simulation-card">
+            <div class="card-top">
+            <div class="card-icon" aria-hidden="true">🍱</div>
+                <span class="status available">Available</span>
+            </div>
+            <div class="card-body">
+                <h2>Food and Beverage Manufacturing Industry</h2>
+                <div class="jp-title">飲食料品製造業技能測定試験</div>
+                <p>Latihan simulasi mandiri CBT pengolahan makanan terpadu dengan timer presisi dan sistem rekapitulasi nilai instan.</p>
+                <div class="card-info">
+                    <div class="info-box">
+                        <span>Questions</span>
+                        <strong id="pm-total-question">Loading...</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Time</span>
+                        <strong id="pm-duration">Loading...</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action">
+                <button type="button" class="btn-start" onclick="selectExam('pm')">Enter Simulation</button>
+            </div>
+        </section>
+
+        <section class="simulation-card">
+            <div class="card-top">
+                <div class="card-icon" aria-hidden="true">⚕️</div>
+                <span class="status available">Available</span>
+            </div>
+            <div class="card-body">
+                <h2>Care Worker</h2>
+                <div class="jp-title">介護技能評価試験</div>
+                <p>Uji kompetensi perawatan lansia Anda menggunakan instrumen soal berbasis standar sertifikasi ketenagakerjaan Jepang.</p>
+                <div class="card-info">
+                    <div class="info-box">
+                        <span>Questions</span>
+                        <strong id="kaigo-total-question">Loading...</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Time</span>
+                        <strong id="kaigo-duration">Loading...</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="card-action">
+                <button type="button" class="btn-start" onclick="selectExam('kaigo')">Enter Simulation</button>
+            </div>
+        </section>
+
+        <section class="simulation-card disabled">
+    <div class="card-top">
+        <div class="card-icon" aria-hidden="true">🏭</div>
+        <span class="status soon">Coming Soon</span>
+    </div>
+
+    <div class="card-body">
+        <h2>Industrial Products Manufacturing</h2>
+        <div class="jp-title">工業製品製造業分野</div>
+
+        <p>
+            Uji kompetensi manufaktur produk industri menggunakan instrumen soal
+            berbasis standar sertifikasi ketenagakerjaan Jepang.
+        </p>
+
+        <div class="card-info">
+            <div class="info-box">
+                <span>Questions</span>
+                <strong>Coming Soon</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Time</span>
+                <strong>Coming Soon</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-action">
+        <button type="button" class="btn-disabled" disabled>
+            Unavailable
+        </button>
+    </div>
+</section>
+
+    </main>
+
+    
+</div>
+
+<footer class="footer">
+    <p>CBT Simulation Platform | Version 1.0</p>
+    <small>created by @rkz19</small>
+</footer>
+
+
+<script src="js/config.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+
+    const pm = await loadConfig("pm");
+
+    if(pm){
+
+        document.getElementById("pm-total-question").textContent =
+            `${pm.totalQuestions} Questions`;
+
+        document.getElementById("pm-duration").textContent =
+            `${pm.durationMinutes} Minutes`;
+    }
+
+    const kaigo = await loadConfig("kaigo");
+
+    if(kaigo){
+
+        document.getElementById("kaigo-total-question").textContent =
+            `${kaigo.totalQuestions} Questions`;
+
+        document.getElementById("kaigo-duration").textContent =
+            `${kaigo.durationMinutes} Minutes`;
+    }
+
+});
+
+function selectExam(category){
+
+    localStorage.setItem("examCategory", category);
+
+    window.location.href = "dashboard.html";
+
+}
+</script>
+</body>
+</html>

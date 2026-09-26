@@ -1,0 +1,81 @@
+/*
+  bottom-nav.css
+  Styling untuk komponen Bottom Navigation (js/bottom-nav.js).
+  Menggunakan token dari design-tokens.css agar otomatis ikut tema light/dark.
+*/
+
+body.has-bottom-nav {
+    /* Menyesuaikan jarak bawah bodi dengan tinggi dinamis bottom nav + safe area */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.md-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    /* PERBAIKAN OVERLAP DIALOG: Diturunkan ke 100 agar tertutup tirai redup saat modal muncul */
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+
+    /* PERBAIKAN HP BEZEL-LESS: Tinggi & padding bawah menyesuaikan dengan gesture safe area HP */
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    background: var(--md-surface, #fff);
+    border-top: 1px solid var(--md-outline, #d5d9cc);
+    box-shadow: var(--md-shadow-2, 0 4px 12px rgba(0,0,0,.12));
+
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box; /* Memastikan padding bawah masuk dalam kalkulasi tinggi */
+}
+
+.md-bottom-nav__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--md-on-surface-variant, #44483e);
+    font-size: 11px;
+    font-weight: 600;
+    transition: color .15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.md-bottom-nav__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 28px;
+    border-radius: var(--md-radius-pill, 999px);
+    transition: background-color .15s ease;
+}
+
+.md-bottom-nav__item.is-active {
+    color: var(--md-primary, #0F172A);
+}
+
+.md-bottom-nav__item.is-active .md-bottom-nav__icon {
+    background: var(--md-primary-container, #E0E7FF);
+}
+
+.md-bottom-nav__item:active .md-bottom-nav__icon {
+    background: var(--md-surface-variant, #e8ede1);
+}
+
+/*
+  Halaman lama (dashboard.html, kotoba.html) punya tombol ".btn-back" mengambang
+  di posisi fixed bottom-left pada layar mobile. Naikkan posisinya agar tidak
+  tertutup/bertabrakan dengan Bottom Navigation baru.
+*/
+body.has-bottom-nav .btn-back {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 15px) !important;
+}

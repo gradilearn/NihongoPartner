@@ -1,0 +1,44 @@
+{
+    "category": "jft",
+
+    "title": "国際交流基金日本語基礎テスト模擬試験",
+
+    "displayName": "JFT-Basic",
+
+    "dashboardTitle": "日本語基礎テスト (JFT-Basic)",
+
+    "examHeader": "JFT-Basic Practice Exam",
+
+    "subtitle": "JFT-Basic",
+
+    "totalQuestions": 50,
+
+    "durationMinutes": 60,
+
+    "passScore": 70,
+
+    "questionConfig": {
+        "bunpou_goi": 15,
+        "kaiwa_hyougen": 15,
+        "choukai": 10,
+        "dokkai": 10
+    },
+    "categoryLabels": {
+        "bunpou_goi": "Huruf & Kosakata (文字と語彙)",
+        "kaiwa_hyougen": "Percakapan (会話と表現)",
+        "choukai": "Mendengarkan (聴解)",
+        "dokkai": "Pemahaman Membaca (読解)"
+    },
+
+    "questionFile": "data/jft/questions.json",
+
+    "theme": {
+        "primary": "#7c3aed"
+    },
+
+    "examInfo": {
+        "language": "Japanese",
+        "level": "A2 (JFT-Basic)",
+        "type": "CBT Simulation"
+    }
+}

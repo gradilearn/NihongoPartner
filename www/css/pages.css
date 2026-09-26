@@ -1,0 +1,356 @@
+/*
+  pages.css
+  Layout & komponen bersama untuk halaman baru: home.html, belajar.html, profil.html.
+  Menggunakan token dari design-tokens.css. Tidak memengaruhi halaman CBT/Kotoba lama.
+*/
+
+.md-page {
+    font-family: 'Inter', sans-serif;
+    background: var(--md-background);
+    color: var(--md-on-surface);
+    min-height: 100vh;
+    padding: 20px 16px 24px;
+}
+
+.md-page__header {
+    padding: 8px 4px 20px;
+}
+
+.md-page__greeting {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.md-page__subtitle {
+    font-size: 14px;
+    color: var(--md-on-surface-variant);
+}
+
+.md-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 10px 4px 12px;
+    color: var(--md-on-surface);
+}
+
+/* ==== CARD ==== */
+.md-card {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-md);
+    box-shadow: var(--md-shadow-1);
+    padding: 10px;
+}
+
+.md-card + .md-card {
+    margin-top: 12px;
+}
+
+/* ==== STAT GRID ==== */
+.md-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.md-stat-card {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-sm);
+    box-shadow: var(--md-shadow-1);
+    padding: 14px 8px;
+    text-align: center;
+}
+
+.md-stat-card__value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--md-primary);
+}
+
+.md-stat-card__label {
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+    margin-top: 2px;
+}
+
+/* ==== SHORTCUT GRID ==== */
+.md-shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+}
+
+.md-shortcut {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--md-surface);
+    border-radius: var(--md-radius-md);
+    box-shadow: var(--md-shadow-1);
+    padding: 16px;
+    text-decoration: none;
+    color: var(--md-on-surface);
+    transition: transform .1s ease, box-shadow .15s ease;
+}
+
+.md-shortcut:active {
+    transform: scale(.97);
+}
+
+.md-shortcut__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-radius-sm);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.md-shortcut__title {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.md-shortcut__desc {
+    font-size: 12px;
+    color: var(--md-on-surface-variant);
+}
+
+/* ==== MODULE LIST (Belajar) ==== */
+.md-module-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--md-surface);
+    border-radius: var(--md-radius-md);
+    box-shadow: var(--md-shadow-1);
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--md-on-surface);
+}
+
+.md-module-card + .md-module-card {
+    margin-top: 10px;
+}
+
+.md-module-card__icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: var(--md-radius-sm);
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.md-module-card__body {
+    flex: 1;
+}
+
+.md-module-card__title {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.md-module-card__desc {
+    font-size: 12px;
+    color: var(--md-on-surface-variant);
+    margin-top: 2px;
+}
+
+.md-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+}
+
+.md-badge--available {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+
+.md-module-card.is-disabled {
+    opacity: .55;
+    pointer-events: none;
+}
+
+/* ==== PROFIL ==== */
+.md-profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 35px 0 24px;
+    text-align: center;
+}
+
+.md-profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.md-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+}
+
+.md-list-row + .md-list-row {
+    border-top: 1px solid var(--md-outline);
+}
+
+.md-list-row__label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ==== TOGGLE SWITCH (Tema) ==== */
+.md-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-surface-variant);
+    border: none;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.md-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--md-surface);
+    box-shadow: var(--md-shadow-1);
+    transition: transform .2s ease;
+}
+
+.md-switch.is-on {
+    background: var(--md-primary);
+}
+
+.md-switch.is-on::after {
+    transform: translateX(20px);
+}
+
+.md-empty-state {
+    text-align: center;
+    padding: 20px 8px;
+    color: var(--md-on-surface-variant);
+    font-size: 13px;
+}
+
+/* ==== HERO BANNER (gaya native: gradient + badge streak + logo) ==== */
+.md-hero {
+    background: linear-gradient(120deg, var(--md-primary), #1E293B);
+    border-radius: var(--md-radius-lg);
+    padding: 20px;
+    box-shadow: var(--md-shadow-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+}
+
+.md-hero__streak {
+    display: inline-block;
+    background: var(--md-secondary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--md-radius-pill);
+    margin-bottom: 8px;
+}
+
+.md-hero__greeting {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.md-hero__subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,.8);
+}
+
+.md-hero__logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.md-hero__logo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ==== STAT CARD gaya icon-badge (bukan angka polos di tengah) ==== */
+.md-stat-card-v2 {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-md);
+    box-shadow: var(--md-shadow-1);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.md-stat-card-v2__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: var(--md-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.md-stat-card-v2__value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--md-on-surface);
+    line-height: 1.1;
+}
+
+.md-stat-card-v2__label {
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+    margin-top: 2px;
+}
+
+/* ==== CATEGORY PILL (meniru CategoryBadge dari native app) ==== */
+.category-pill {
+    display: inline-block;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}

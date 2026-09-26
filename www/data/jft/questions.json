@@ -1,0 +1,1372 @@
+{
+  "bunpou_goi": [
+    {
+      "id": "JFT-BG-001",
+      "question": "<ruby>何<rt>なん</rt></ruby>をしていますか？",
+      "options": {
+        "A": "<ruby>紙<rt>かみ</rt></ruby>に<ruby>書<rt>か</rt></ruby>く",
+        "B": "<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>貸<rt>か</rt></ruby>す",
+        "C": "<ruby>説明<rt>せつめい</rt></ruby>する"
+      },
+      "correct_answer": "C",
+      "explanation": "Berdasarkan ilustrasi soal (orang menunjuk sambil bertanya, orang lain duduk memegang kertas di depan komputer), jawaban yang paling sesuai adalah 説明する (menjelaskan)."
+    },
+    {
+      "id": "JFT-BG-002",
+      "question": "この<ruby>果物<rt>くだもの</rt></ruby>は、（）<ruby>食<rt>た</rt></ruby>べてください。",
+      "options": {
+        "A": "かわをむく",
+        "B": "かわをむいで",
+        "C": "かわをむいて"
+      },
+      "correct_answer": "C",
+      "explanation": "Bentuk -te dari kata kerja むく (mengupas) adalah むいて, karena むく adalah kata kerja golongan I berakhiran く."
+    },
+    {
+      "id": "JFT-BG-003",
+      "question": "いい<ruby>牛肉<rt>ぎゅうにく</rt></ruby>は、そんなに（）だめです。",
+      "options": {
+        "A": "やかないで",
+        "B": "やいちゃ",
+        "C": "やく"
+      },
+      "correct_answer": "B",
+      "explanation": "Pola “~ちゃだめです” (kontraksi dari ~てはだめです) berarti “tidak boleh ~”. やいちゃ adalah kontraksi dari やいては, jadi 'やいちゃだめです' = 'tidak boleh dibakar/dipanggang terlalu banyak'."
+    },
+    {
+      "id": "JFT-BG-004",
+      "question": "<ruby>浅草<rt>あさくさ</rt></ruby>では、いろいろなお<ruby>土産<rt>みやげ</rt></ruby>が（）から、<ruby>大好<rt>だいす</rt></ruby>きです。",
+      "options": {
+        "A": "<ruby>買<rt>か</rt></ruby>われます",
+        "B": "<ruby>買<rt>か</rt></ruby>えます",
+        "C": "<ruby>買<rt>か</rt></ruby>わせます"
+      },
+      "correct_answer": "B",
+      "explanation": "買えます adalah bentuk potensial (bisa membeli) dari 買う, sesuai konteks 'berbagai oleh-oleh bisa dibeli di Asakusa'."
+    },
+    {
+      "id": "JFT-BG-005",
+      "question": "<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>すのを<ruby>忘<rt>わす</rt></ruby>れないでください。",
+      "options": {
+        "A": "けす",
+        "B": "さす",
+        "C": "のばす"
+      },
+      "correct_answer": "A",
+      "explanation": "けす adalah cara baca yang benar dari kanji 消す (mematikan/memadamkan)."
+    },
+    {
+      "id": "JFT-BG-006",
+      "question": "<ruby>姿勢<rt>しせい</rt></ruby>を<ruby>低<rt>ひく</rt></ruby>くして<ruby>進<rt>すす</rt></ruby>んでください。",
+      "options": {
+        "A": "つづんで",
+        "B": "すすんで",
+        "C": "つつんで"
+      },
+      "correct_answer": "B",
+      "explanation": "すすんで adalah bentuk -te dari 進む (maju/melanjutkan), sesuai bacaan kanji 進んで dalam kalimat."
+    },
+    {
+      "id": "JFT-BG-007",
+      "question": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>趣味<rt>しゅみ</rt></ruby>のサークルに<ruby>入<rt>はい</rt></ruby>って、<ruby>友<rt>とも</rt></ruby>だちが<ruby>増<rt>ふ</rt></ruby>えました。",
+      "options": {
+        "A": "さいきん",
+        "B": "しょうひん",
+        "C": "さいご"
+      },
+      "correct_answer": "A",
+      "explanation": "さいきん adalah cara baca yang benar dari 最近 (baru-baru ini)."
+    },
+    {
+      "id": "JFT-BG-008",
+      "question": "カットの<ruby>前<rt>まえ</rt></ruby>に<ruby>髪<rt>かみ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。",
+      "options": {
+        "A": "すいます",
+        "B": "わらいます",
+        "C": "あらいます"
+      },
+      "correct_answer": "C",
+      "explanation": "あらいます adalah cara baca yang benar dari 洗います (mencuci)."
+    },
+    {
+      "id": "JFT-BG-009",
+      "question": "<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>本<rt>ほん</rt></ruby>を<ruby>図書<rt>としょ</rt></ruby><ruby>館<rt>かん</rt></ruby>で<ruby>借<rt>か</rt></ruby>りました。",
+      "options": {
+        "A": "ひつよう",
+        "B": "しんよう",
+        "C": "りよう"
+      },
+      "correct_answer": "A",
+      "explanation": "ひつよう adalah cara baca yang benar dari 必要 (perlu)."
+    },
+    {
+      "id": "JFT-BG-010",
+      "question": "ここは<ruby>市<rt>し</rt></ruby>の（）なので、<ruby>安<rt>やす</rt></ruby>い<ruby>料金<rt>りょうきん</rt></ruby>で<ruby>利用<rt>りよう</rt></ruby>できます。",
+      "options": {
+        "A": "<ruby>施設<rt>しせつ</rt></ruby>",
+        "B": "<ruby>季節<rt>きせつ</rt></ruby>",
+        "C": "<ruby>指定<rt>してい</rt></ruby>"
+      },
+      "correct_answer": "A",
+      "explanation": "施設 (しせつ, fasilitas) paling sesuai dengan konteks 'fasilitas kota sehingga bisa dipakai dengan biaya murah'."
+    },
+    {
+      "id": "JFT-BG-011",
+      "question": "ジムはまだ（   ）か。",
+      "options": {
+        "A": "<ruby>泣<rt>な</rt></ruby>いています",
+        "B": "<ruby>開<rt>ひら</rt></ruby>いています",
+        "C": "<ruby>聞<rt>き</rt></ruby>いています"
+      },
+      "correct_answer": "B",
+      "explanation": "開いています berarti 'sedang buka', sesuai pertanyaan 'apakah gym masih buka?'."
+    },
+    {
+      "id": "JFT-BG-012",
+      "question": "レジまでご（   ）。",
+      "options": {
+        "A": "<ruby>使用<rt>しよう</rt></ruby>します",
+        "B": "<ruby>利用<rt>りよう</rt></ruby>します",
+        "C": "<ruby>案内<rt>あんない</rt></ruby>します"
+      },
+      "correct_answer": "C",
+      "explanation": "ご案内します adalah ungkapan sopan staf yang berarti 'saya akan mengantar/menunjukkan jalan', cocok untuk 'mengantar ke kasir'."
+    },
+    {
+      "id": "JFT-BG-013",
+      "question": "<ruby>今<rt>いま</rt></ruby>は、<ruby>野菜<rt>やさい</rt></ruby>を（　　　）。",
+      "options": {
+        "A": "<ruby>作<rt>つく</rt></ruby>りませんでした",
+        "B": "<ruby>作<rt>つく</rt></ruby>らない",
+        "C": "<ruby>作<rt>つく</rt></ruby>っています"
+      },
+      "correct_answer": "C",
+      "explanation": "作っています (sedang membuat) menunjukkan tindakan yang sedang berlangsung sekarang, sesuai kata 今は (sekarang)."
+    },
+    {
+      "id": "JFT-BG-014",
+      "question": "<ruby>日本<rt>にほん</rt></ruby>に1<ruby>年<rt>ねん</rt></ruby>（　　　）。",
+      "options": {
+        "A": "になります",
+        "B": "なります",
+        "C": "でなります"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola [durasi]+になります berarti 'sudah menjadi/genap [durasi]'. 1年になります = 'sudah setahun'."
+    },
+    {
+      "id": "JFT-BG-015",
+      "question": "<ruby>日本<rt>にほん</rt></ruby>では、<ruby>何<rt>なん</rt></ruby>を（　　　）か？",
+      "options": {
+        "A": "しません",
+        "B": "する",
+        "C": "しています"
+      },
+      "correct_answer": "C",
+      "explanation": "しています menunjukkan kebiasaan/aktivitas yang sedang dijalani, sesuai pola tanya 何をしていますか (sedang melakukan apa)."
+    },
+    {
+      "id": "JFT-BG-016",
+      "question": "<ruby>私<rt>わたし</rt></ruby>は<ruby>去年<rt>きょねん</rt></ruby>の9<ruby>月<rt>がつ</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>に（　　　）。",
+      "options": {
+        "A": "<ruby>来<rt>き</rt></ruby>ました",
+        "B": "<ruby>来<rt>き</rt></ruby>ますか",
+        "C": "<ruby>来<rt>き</rt></ruby>ません"
+      },
+      "correct_answer": "A",
+      "explanation": "来ました adalah bentuk lampau sopan dari 来る, sesuai keterangan waktu lampau '去年の9月' (September tahun lalu)."
+    },
+    {
+      "id": "JFT-BG-017",
+      "question": "<ruby>私<rt>わたし</rt></ruby>は（　　　）。<ruby>学生<rt>がくせい</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>働<rt>はたら</rt></ruby>いていません",
+        "B": "<ruby>働<rt>はたら</rt></ruby>きました",
+        "C": "<ruby>働<rt>はたら</rt></ruby>きます"
+      },
+      "correct_answer": "A",
+      "explanation": "働いていません (tidak sedang bekerja) sesuai dengan pernyataan berikutnya '学生です' (saya pelajar)."
+    },
+    {
+      "id": "JFT-BG-018",
+      "question": "<ruby>趣味<rt>しゅみ</rt></ruby>は<ruby>音楽<rt>おんがく</rt></ruby>を（　　　）。",
+      "options": {
+        "A": "<ruby>聞<rt>き</rt></ruby>いています",
+        "B": "<ruby>聞<rt>き</rt></ruby>いたことです",
+        "C": "<ruby>聞<rt>き</rt></ruby>くことです"
+      },
+      "correct_answer": "C",
+      "explanation": "Pola 'Verb(dict)+ことです' menyatakan definisi hobi. 聞くことです = 'yaitu mendengarkan'."
+    },
+    {
+      "id": "JFT-BG-019",
+      "question": "ゲームを（　　　）が<ruby>好<rt>す</rt></ruby>きです。",
+      "options": {
+        "A": "したの",
+        "B": "しての",
+        "C": "するの"
+      },
+      "correct_answer": "C",
+      "explanation": "Pola 'Verb(dict)+の' menominalisasi kata kerja sebelum が好きです. するの = 'melakukannya (bermain game)'."
+    },
+    {
+      "id": "JFT-BG-020",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby>は、バドミントンを（　　　）、みんなでご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べました。",
+      "options": {
+        "A": "して",
+        "B": "しました",
+        "C": "しませんでした"
+      },
+      "correct_answer": "A",
+      "explanation": "して adalah bentuk -te dari する yang menghubungkan dua kalimat/tindakan berurutan."
+    },
+    {
+      "id": "JFT-BG-021",
+      "question": "<ruby>休<rt>やす</rt></ruby>みの<ruby>日<rt>ひ</rt></ruby>は、たいてい<ruby>友達<rt>ともだち</rt></ruby>（　　　）<ruby>買い物<rt>かいもの</rt></ruby>に<ruby>行<rt>い</rt></ruby>きました。",
+      "options": {
+        "A": "に",
+        "B": "で",
+        "C": "と"
+      },
+      "correct_answer": "C",
+      "explanation": "と digunakan untuk menyatakan 'bersama seseorang'. 友達と = 'bersama teman'."
+    },
+    {
+      "id": "JFT-BG-022",
+      "question": "<ruby>日本<rt>にほん</rt></ruby><ruby>語<rt>ご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し（　　　）。",
+      "options": {
+        "A": "できます",
+        "B": "できませんでした",
+        "C": "できません"
+      },
+      "correct_answer": "A",
+      "explanation": "できます (bentuk sekarang, bisa) sesuai dengan 少し (sedikit) yang bernada positif, bukan negatif."
+    },
+    {
+      "id": "JFT-BG-023",
+      "question": "<ruby>私<rt>わたし</rt></ruby>は（　　　）が<ruby>苦手<rt>にがて</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>寒<rt>さむ</rt></ruby>くて",
+        "B": "<ruby>寒<rt>さむ</rt></ruby>くない",
+        "C": "<ruby>寒<rt>さむ</rt></ruby>いの"
+      },
+      "correct_answer": "C",
+      "explanation": "Kata sifat -i dinominalisasi dengan の sebelum が苦手です. 寒いの = 'soal (cuaca) dingin'."
+    },
+    {
+      "id": "JFT-BG-024",
+      "question": "4<ruby>月<rt>がつ</rt></ruby>ごろ、（　　　）なります。",
+      "options": {
+        "A": "<ruby>暖<rt>あたた</rt></ruby>かいに",
+        "B": "<ruby>暖<rt>あたた</rt></ruby>かく",
+        "C": "<ruby>暖<rt>あたた</rt></ruby>かくに"
+      },
+      "correct_answer": "B",
+      "explanation": "Kata sifat -i diubah ke bentuk adverbia (く) sebelum なります. 暖かく + なります = 'menjadi hangat'."
+    },
+    {
+      "id": "JFT-BG-025",
+      "question": "<ruby>秋<rt>あき</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです、<ruby>果物<rt>くだもの</rt></ruby>が（　　　）から。",
+      "options": {
+        "A": "おいしく",
+        "B": "おいしくない",
+        "C": "おいしいです"
+      },
+      "correct_answer": "C",
+      "explanation": "Karena kalimat sebelumnya sopan (秋が好きです), bentuk おいしいです + から tetap dipertahankan sopan sebagai alasan."
+    },
+    {
+      "id": "JFT-BG-026",
+      "question": "<ruby>秋<rt>あき</rt></ruby>は<ruby>果物<rt>くだもの</rt></ruby>がおいしいですよね。ぶどう（　　　）。",
+      "options": {
+        "A": "です",
+        "B": "とか",
+        "C": "や"
+      },
+      "correct_answer": "B",
+      "explanation": "とか di akhir kalimat digunakan secara informal untuk memberi contoh, seperti 'misalnya anggur'."
+    },
+    {
+      "id": "JFT-BG-027",
+      "question": "<ruby>日本<rt>にほん</rt></ruby>では、8<ruby>月<rt>がつ</rt></ruby>がいちばん（　　　）。",
+      "options": {
+        "A": "<ruby>暑<rt>あつ</rt></ruby>くない",
+        "B": "<ruby>暑<rt>あつ</rt></ruby>い",
+        "C": "<ruby>暑<rt>あつ</rt></ruby>くて"
+      },
+      "correct_answer": "B",
+      "explanation": "暑い (bentuk kamus/plain) digunakan untuk mengakhiri kalimat pernyataan biasa, sesuai konteks 'bulan Agustus paling panas'."
+    },
+    {
+      "id": "JFT-BG-028",
+      "question": "<ruby>夏<rt>なつ</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>が（　　　）なります。",
+      "options": {
+        "A": "<ruby>休<rt>やす</rt></ruby>み",
+        "B": "<ruby>休<rt>やす</rt></ruby>みに",
+        "C": "<ruby>休<rt>やす</rt></ruby>みが"
+      },
+      "correct_answer": "B",
+      "explanation": "Kata benda + に + なります menyatakan perubahan keadaan. 休みに + なります = 'menjadi libur'."
+    },
+    {
+      "id": "JFT-BG-029",
+      "question": "<ruby>涼<rt>すず</rt></ruby>しいのが（　　　）から、<ruby>秋<rt>あき</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+      "options": {
+        "A": "<ruby>大好<rt>だいす</rt></ruby>きな",
+        "B": "<ruby>大好<rt>だいす</rt></ruby>きです",
+        "C": "<ruby>大好<rt>だいす</rt></ruby>き"
+      },
+      "correct_answer": "B",
+      "explanation": "大好きです (bentuk sopan) dipertahankan sebelum から sebagai alasan, konsisten dengan gaya bahasa sopan kalimat."
+    },
+    {
+      "id": "JFT-BG-030",
+      "question": "いつも<ruby>公園<rt>こうえん</rt></ruby>（　　　）サッカーをします。",
+      "options": {
+        "A": "が",
+        "B": "は",
+        "C": "で"
+      },
+      "correct_answer": "C",
+      "explanation": "で menandai tempat terjadinya suatu kegiatan. 公園で = 'di taman'."
+    },
+    {
+      "id": "JFT-BG-031",
+      "question": "テニスはするのも、（　　　）も<ruby>大好<rt>だいす</rt></ruby>きです。",
+      "options": {
+        "A": "<ruby>見<rt>み</rt></ruby>て",
+        "B": "<ruby>見<rt>み</rt></ruby>るの"
+      },
+      "correct_answer": "B",
+      "explanation": "見るの (nominalisasi) sejajar dengan するのも (melakukannya juga) sebelumnya, membentuk pola paralel 'baik bermain maupun menonton'."
+    },
+    {
+      "id": "JFT-BG-032",
+      "question": "<ruby>今<rt>いま</rt></ruby>、いけばなを（　　　）。",
+      "options": {
+        "A": "<ruby>習<rt>なら</rt></ruby>いました",
+        "B": "<ruby>習<rt>なら</rt></ruby>うことです",
+        "C": "<ruby>習<rt>なら</rt></ruby>っています"
+      },
+      "correct_answer": "C",
+      "explanation": "していています menyatakan kegiatan yang sedang berlangsung/rutin dijalani sekarang (belajar ikebana)."
+    },
+    {
+      "id": "JFT-BG-033",
+      "question": "<ruby>旧暦<rt>きゅうれき</rt></ruby>のお<ruby>正月<rt>しょうがつ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、<ruby>年<rt>ねん</rt></ruby>（　　　）ちがいます。",
+      "options": {
+        "A": "になって",
+        "B": "にたいして",
+        "C": "によって"
+      },
+      "correct_answer": "C",
+      "explanation": "によって berarti 'tergantung pada/berbeda-beda menurut'. 年によってちがいます = 'berbeda-beda tergantung tahunnya'."
+    },
+    {
+      "id": "JFT-BG-034",
+      "question": "<ruby>今年<rt>ことし</rt></ruby>は、クリスマスも<ruby>会社<rt>かいしゃ</rt></ruby>に（　　　）なくちゃならないんです。",
+      "options": {
+        "A": "<ruby>行<rt>い</rt></ruby>って",
+        "B": "<ruby>行<rt>い</rt></ruby>け",
+        "C": "<ruby>行<rt>い</rt></ruby>か"
+      },
+      "correct_answer": "C",
+      "explanation": "Bentuk negatif-stem dari 行く adalah 行か, digunakan sebelum なくちゃならない (harus)."
+    },
+    {
+      "id": "JFT-BG-035",
+      "question": "（　　　）、<ruby>忙<rt>いそが</rt></ruby>しかったです。",
+      "options": {
+        "A": "<ruby>来<rt>き</rt></ruby>ながら",
+        "B": "<ruby>来<rt>き</rt></ruby>たりして",
+        "C": "<ruby>来<rt>こ</rt></ruby>ないで"
+      },
+      "correct_answer": "B",
+      "explanation": "来たりして menyatakan beberapa kejadian (seperti orang datang) yang menyebabkan situasi sibuk."
+    },
+    {
+      "id": "JFT-BG-036",
+      "question": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>休<rt>やす</rt></ruby>み、（　　　）<ruby>実家<rt>じっか</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ります。",
+      "options": {
+        "A": "まあまあ",
+        "B": "しか",
+        "C": "だけ"
+      },
+      "correct_answer": "C",
+      "explanation": "だけ (hanya) dipakai dengan kata kerja positif, berbeda dengan しか yang memerlukan bentuk negatif."
+    },
+    {
+      "id": "JFT-BG-037",
+      "question": "<ruby>私<rt>わたし</rt></ruby>の<ruby>友<rt>とも</rt></ruby>だちと（　　　）、<ruby>楽<rt>たの</rt></ruby>しかったです。",
+      "options": {
+        "A": "<ruby>遊<rt>あそ</rt></ruby>んだほうが",
+        "B": "<ruby>遊<rt>あそ</rt></ruby>んだあと",
+        "C": "<ruby>遊<rt>あそ</rt></ruby>んだりして"
+      },
+      "correct_answer": "C",
+      "explanation": "遊んだりして menyatakan rangkaian kegiatan (bermain dan lainnya) yang menghasilkan kesan menyenangkan."
+    },
+    {
+      "id": "JFT-BG-038",
+      "question": "お<ruby>年玉<rt>としだま</rt></ruby>は、500<ruby>円<rt>えん</rt></ruby>（　　　）もらえませんでした。",
+      "options": {
+        "A": "ただ",
+        "B": "しか",
+        "C": "だけ"
+      },
+      "correct_answer": "B",
+      "explanation": "しか selalu diikuti bentuk negatif untuk menekankan 'hanya'. 500円しかもらえませんでした = 'hanya dapat 500 yen (tidak lebih)'."
+    },
+    {
+      "id": "JFT-BG-039",
+      "question": "お<ruby>見舞<rt>みま</rt></ruby>いは、<ruby>何<rt>なん</rt></ruby>を（　　　）いいですか？",
+      "options": {
+        "A": "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>けば",
+        "B": "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くなら",
+        "C": "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くのは"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola '~ば+いいですか' menanyakan saran. 持って行けば いいですか = 'sebaiknya bawa apa'."
+    },
+    {
+      "id": "JFT-BG-040",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>遅刻<rt>ちこく</rt></ruby>して<ruby>店長<rt>てんちょう</rt></ruby>に（　　　）。",
+      "options": {
+        "A": "<ruby>怒<rt>おこ</rt></ruby>られました",
+        "B": "<ruby>怒<rt>おこ</rt></ruby>りました",
+        "C": "<ruby>怒<rt>おこ</rt></ruby>られませんでした"
+      },
+      "correct_answer": "A",
+      "explanation": "怒られました adalah bentuk pasif dari 怒る, menyatakan 'dimarahi oleh seseorang' (atasan toko)."
+    },
+    {
+      "id": "JFT-BG-041",
+      "question": "（　　　）だめですよ。",
+      "options": {
+        "A": "<ruby>渡<rt>わた</rt></ruby>っちゃ",
+        "B": "<ruby>渡<rt>わた</rt></ruby>って",
+        "C": "<ruby>渡<rt>わた</rt></ruby>っても"
+      },
+      "correct_answer": "A",
+      "explanation": "渡っちゃ adalah kontraksi dari 渡っては, dipakai dalam pola '~ちゃだめですよ' (tidak boleh menyeberang)."
+    },
+    {
+      "id": "JFT-BG-042",
+      "question": "お<ruby>葬式<rt>そうしき</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、どんな<ruby>服<rt>ふく</rt></ruby>を（　　　）いいですか？",
+      "options": {
+        "A": "<ruby>着<rt>き</rt></ruby>なければ",
+        "B": "<ruby>着<rt>き</rt></ruby>るのは",
+        "C": "<ruby>着<rt>き</rt></ruby>れば"
+      },
+      "correct_answer": "C",
+      "explanation": "着れば adalah bentuk kondisional (~ば) dari 着る, dipakai dalam pola '~ばいいですか' untuk menanyakan saran pakaian."
+    },
+    {
+      "id": "JFT-BG-043",
+      "question": "ブラスバンドの<ruby>演奏<rt>えんそう</rt></ruby>は、<ruby>雨<rt>あめ</rt></ruby>が（　　　）、<ruby>中止<rt>ちゅうし</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>降<rt>ふ</rt></ruby>るのは",
+        "B": "<ruby>降<rt>ふ</rt></ruby>ったら",
+        "C": "<ruby>降<rt>ふ</rt></ruby>らなければ"
+      },
+      "correct_answer": "B",
+      "explanation": "Teks lengkap soal ini ternyata memiliki lanjutan '、中止です' (dibatalkan). 降ったら (jika hujan turun) + 中止です = 'Jika hujan turun, pertunjukan dibatalkan'."
+    },
+    {
+      "id": "JFT-BG-044",
+      "question": "<ruby>午後<rt>ごご</rt></ruby>8<ruby>時<rt>じ</rt></ruby>から、<ruby>花火<rt>はなび</rt></ruby><ruby>大会<rt>たいかい</rt></ruby>が（　　　）。",
+      "options": {
+        "A": "<ruby>予定<rt>よてい</rt></ruby>しています",
+        "B": "<ruby>予定<rt>よてい</rt></ruby>されていません",
+        "C": "<ruby>予定<rt>よてい</rt></ruby>されています"
+      },
+      "correct_answer": "C",
+      "explanation": "予定されています (bentuk pasif) menyatakan 'sudah dijadwalkan', sesuai konteks pengumuman acara kembang api."
+    },
+    {
+      "id": "JFT-BG-045",
+      "question": "<ruby>天気<rt>てんき</rt></ruby>が（　　　）、フリーマーケットが<ruby>開催<rt>かいさい</rt></ruby>されます。",
+      "options": {
+        "A": "いいけど",
+        "B": "いいですが",
+        "C": "よかったら"
+      },
+      "correct_answer": "C",
+      "explanation": "よかったら adalah bentuk kondisional untuk mengajukan syarat sopan, 'kalau cuacanya bagus'."
+    },
+    {
+      "id": "JFT-BG-046",
+      "question": "<ruby>駅前<rt>えきまえ</rt></ruby>の<ruby>広場<rt>ひろば</rt></ruby>で、<ruby>果物<rt>くだもの</rt></ruby>の<ruby>販売<rt>はんばい</rt></ruby><ruby>会<rt>かい</rt></ruby>が（　　　）。",
+      "options": {
+        "A": "<ruby>開<rt>ひら</rt></ruby>いています",
+        "B": "<ruby>開<rt>ひら</rt></ruby>かれます",
+        "C": "<ruby>開<rt>ひら</rt></ruby>きません"
+      },
+      "correct_answer": "B",
+      "explanation": "開かれます (bentuk pasif dari 開く) menyatakan acara 'akan diadakan/digelar'."
+    },
+    {
+      "id": "JFT-BG-047",
+      "question": "<ruby>私<rt>わたし</rt></ruby>は<ruby>一人<rt>ひとり</rt></ruby>で<ruby>浴衣<rt>ゆかた</rt></ruby>が（　　　）。",
+      "options": {
+        "A": "<ruby>着<rt>き</rt></ruby>ない",
+        "B": "<ruby>着<rt>き</rt></ruby>てみます",
+        "C": "<ruby>着<rt>き</rt></ruby>られます"
+      },
+      "correct_answer": "C",
+      "explanation": "着られます adalah bentuk potensial dari 着る, berarti 'bisa memakai (sendiri)'."
+    },
+    {
+      "id": "JFT-BG-048",
+      "question": "<ruby>来週<rt>らいしゅう</rt></ruby>、<ruby>公民<rt>こうみん</rt></ruby><ruby>館<rt>かん</rt></ruby>において、「ふるさとまつり」が（　　　）。",
+      "options": {
+        "A": "<ruby>行<rt>おこな</rt></ruby>います",
+        "B": "<ruby>行<rt>おこな</rt></ruby>いません",
+        "C": "<ruby>行<rt>おこな</rt></ruby>われます"
+      },
+      "correct_answer": "C",
+      "explanation": "行われます (bentuk pasif) menyatakan acara/festival 'akan diselenggarakan'."
+    },
+    {
+      "id": "JFT-BG-049",
+      "question": "お<ruby>祭<rt>まつ</rt></ruby>りが（　　　）、いっしょにレストランに<ruby>行<rt>い</rt></ruby>きましょう。",
+      "options": {
+        "A": "<ruby>終<rt>お</rt></ruby>わったら",
+        "B": "<ruby>終<rt>お</rt></ruby>わっても",
+        "C": "<ruby>終<rt>お</rt></ruby>わりたい"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola '~たら、~ましょう' menyatakan 'begitu selesai, mari lakukan Y'. 終わったら、行きましょう."
+    },
+    {
+      "id": "JFT-BG-050",
+      "question": "イベントでは、<ruby>地元<rt>じもと</rt></ruby>のおいしいお<ruby>酒<rt>さけ</rt></ruby>が（　　　）よ。",
+      "options": {
+        "A": "<ruby>飲<rt>の</rt></ruby>めません",
+        "B": "<ruby>飲<rt>の</rt></ruby>まれます",
+        "C": "<ruby>飲<rt>の</rt></ruby>めます"
+      },
+      "correct_answer": "C",
+      "explanation": "飲めます adalah bentuk potensial dari 飲む, menyatakan 'bisa minum' (tersedia untuk diminum)."
+    },
+    {
+      "id": "JFT-BG-051",
+      "question": "<ruby>船<rt>ふね</rt></ruby>に（　　　）、よかったです。",
+      "options": {
+        "A": "<ruby>乗<rt>の</rt></ruby>れた",
+        "B": "<ruby>乗<rt>の</rt></ruby>れる",
+        "C": "<ruby>乗<rt>の</rt></ruby>れて"
+      },
+      "correct_answer": "C",
+      "explanation": "Pola '~てよかったです' menyatakan kelegaan atas sesuatu yang berhasil dilakukan. 乗れてよかったです = 'senang bisa naik (perahu)'."
+    },
+    {
+      "id": "JFT-BG-052",
+      "question": "<ruby>明日<rt>あした</rt></ruby>のお<ruby>祭<rt>まつ</rt></ruby>りは、<ruby>何時<rt>いつ</rt></ruby>から（　　　）わかりますか？",
+      "options": {
+        "A": "と",
+        "B": "に",
+        "C": "か"
+      },
+      "correct_answer": "C",
+      "explanation": "Teks lengkap soal ini ternyata memiliki awalan '明日のお祭りは、何時から' (festival besok mulai jam berapa). Partikel か di sini menominalisasi pertanyaan tersemat sebelum わかりますか: '何時からか、わかりますか' = 'Tahukah kamu mulai jam berapa?'."
+    },
+    {
+      "id": "JFT-BG-053",
+      "question": "<ruby>京都<rt>きょうと</rt></ruby>は、<ruby>古<rt>ふる</rt></ruby>いお<ruby>寺<rt>てら</rt></ruby>が（　　　）。",
+      "options": {
+        "A": "<ruby>見<rt>み</rt></ruby>えます",
+        "B": "<ruby>見<rt>み</rt></ruby>えません",
+        "C": "<ruby>見<rt>み</rt></ruby>られます"
+      },
+      "correct_answer": "C",
+      "explanation": "見られます (potensial dari 見る) menyatakan 'bisa (mengunjungi dan) melihat', umum dipakai untuk deskripsi wisata."
+    },
+    {
+      "id": "JFT-BG-054",
+      "question": "いいスキー<ruby>場<rt>じょう</rt></ruby>がある（　　　）<ruby>聞<rt>き</rt></ruby>きました。",
+      "options": {
+        "A": "って",
+        "B": "から",
+        "C": "で"
+      },
+      "correct_answer": "A",
+      "explanation": "って adalah partikel kutipan informal, dipakai dalam pola '~って聞きました' (dengar katanya ~)."
+    },
+    {
+      "id": "JFT-BG-055",
+      "question": "<ruby>沖縄<rt>おきなわ</rt></ruby>は<ruby>暖<rt>あたた</rt></ruby>かいから、<ruby>春<rt>はる</rt></ruby>から<ruby>秋<rt>あき</rt></ruby>（　　　）。",
+      "options": {
+        "A": "<ruby>泳<rt>およ</rt></ruby>ぐことです",
+        "B": "<ruby>泳<rt>およ</rt></ruby>げます",
+        "C": "<ruby>泳<rt>およ</rt></ruby>げません"
+      },
+      "correct_answer": "B",
+      "explanation": "Karena Okinawa hangat, maka dari musim semi ke musim gugur 'bisa berenang' (泳げます)."
+    },
+    {
+      "id": "JFT-BG-056",
+      "question": "<ruby>一日<rt>いちにち</rt></ruby>、（　　　）ところに<ruby>行<rt>い</rt></ruby>きたいです。",
+      "options": {
+        "A": "ゆっくりできれば",
+        "B": "ゆっくりできて",
+        "C": "ゆっくりできる"
+      },
+      "correct_answer": "C",
+      "explanation": "ゆっくりできる (bentuk potensial, atributif) menerangkan kata benda ところ: 'tempat di mana bisa bersantai'."
+    },
+    {
+      "id": "JFT-BG-057",
+      "question": "できれば、バスに<ruby>乗<rt>の</rt></ruby>らない（　　　）よ。",
+      "options": {
+        "A": "ことがあります",
+        "B": "でしょう",
+        "C": "ほうがいいです"
+      },
+      "correct_answer": "C",
+      "explanation": "Pola '~ないほうがいいです' menyatakan saran 'sebaiknya tidak melakukan'. 乗らないほうがいいです = 'sebaiknya tidak naik bus'."
+    },
+    {
+      "id": "JFT-BG-058",
+      "question": "<ruby>日光<rt>にっこう</rt></ruby>は、なにで（　　　）いいですか？",
+      "options": {
+        "A": "<ruby>行<rt>い</rt></ruby>かなければ",
+        "B": "<ruby>行<rt>い</rt></ruby>ったら",
+        "C": "<ruby>行<rt>い</rt></ruby>っても"
+      },
+      "correct_answer": "B",
+      "explanation": "Pola '~たらいいですか' menanyakan saran cara pergi. 何で行ったらいいですか = 'sebaiknya pergi naik apa'."
+    },
+    {
+      "id": "JFT-BG-059",
+      "question": "<ruby>北海道<rt>ほっかいどう</rt></ruby>は、<ruby>新鮮<rt>しんせん</rt></ruby>なウニ（　　　）<ruby>食<rt>た</rt></ruby>べられます。",
+      "options": {
+        "A": "が",
+        "B": "で",
+        "C": "と"
+      },
+      "correct_answer": "A",
+      "explanation": "が menandai objek pada kata kerja potensial. ウニが食べられます = 'uni bisa dimakan'."
+    },
+    {
+      "id": "JFT-BG-060",
+      "question": "<ruby>来月<rt>らいげつ</rt></ruby>、<ruby>富山<rt>とやま</rt></ruby>に<ruby>行<rt>い</rt></ruby>くんですけど、<ruby>何<rt>なん</rt></ruby>を（　　　）？",
+      "options": {
+        "A": "<ruby>食<rt>た</rt></ruby>べたらいいですか",
+        "B": "<ruby>食<rt>た</rt></ruby>べませんか",
+        "C": "<ruby>食<rt>た</rt></ruby>べてみてもいいですか"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola '~たらいいですか' menanyakan rekomendasi. 何を食べたらいいですか = 'sebaiknya makan apa'."
+    },
+    {
+      "id": "JFT-BG-061",
+      "question": "すごく<ruby>混<rt>こ</rt></ruby>むから、できれば<ruby>日曜<rt>にちよう</rt></ruby><ruby>日<rt>ひ</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない（　　　）よ。",
+      "options": {
+        "A": "ばかりです",
+        "B": "ことがあります",
+        "C": "ほうがいいです"
+      },
+      "correct_answer": "C",
+      "explanation": "Sama seperti pola sebelumnya, '~ないほうがいいです' menyatakan saran untuk tidak melakukan sesuatu."
+    },
+    {
+      "id": "JFT-BG-062",
+      "question": "<ruby>安<rt>やす</rt></ruby>くておいしいって<ruby>先輩<rt>せんぱい</rt></ruby>が（　　　）。",
+      "options": {
+        "A": "<ruby>言<rt>い</rt></ruby>うことができます",
+        "B": "<ruby>言<rt>い</rt></ruby>ってました",
+        "C": "<ruby>言<rt>ゆ</rt></ruby>うといいです"
+      },
+      "correct_answer": "B",
+      "explanation": "言ってました (bentuk lampau informal dari 言っていました) menyatakan 'sebelumnya bilang/mengatakan'."
+    },
+    {
+      "id": "JFT-BG-063",
+      "question": "<ruby>宗教<rt>しゅうきょう</rt></ruby><ruby>上<rt>じょう</rt></ruby>の<ruby>理由<rt>りゆう</rt></ruby>で<ruby>食<rt>た</rt></ruby>べられない（　　　）、<ruby>豚肉<rt>ぶたにく</rt></ruby>は<ruby>入<rt>い</rt></ruby>れないでください。",
+      "options": {
+        "A": "けど",
+        "B": "ですが",
+        "C": "ので"
+      },
+      "correct_answer": "C",
+      "explanation": "ので menyatakan sebab secara netral/sopan. 食べられないので = 'karena ada yang tidak bisa dimakan'."
+    },
+    {
+      "id": "JFT-BG-064",
+      "question": "みんながよく（　　　）のは、<ruby>魚<rt>さかな</rt></ruby>の<ruby>定食<rt>ていしょく</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>注文<rt>ちゅうもん</rt></ruby>します",
+        "B": "<ruby>注文<rt>ちゅうもん</rt></ruby>しない",
+        "C": "<ruby>注文<rt>ちゅうもん</rt></ruby>する"
+      },
+      "correct_answer": "C",
+      "explanation": "Bentuk kamus (plain) する dipakai sebelum のは untuk menominalisasi klausa: 'yang sering dipesan semua orang adalah...'."
+    },
+    {
+      "id": "JFT-BG-065",
+      "question": "アレルギーが（　　　）ので、エビは<ruby>食<rt>た</rt></ruby>べられないんです。",
+      "options": {
+        "A": "ある",
+        "B": "ない",
+        "C": "あった"
+      },
+      "correct_answer": "A",
+      "explanation": "ある (ada, plain) dipakai sebelum ので untuk menyatakan alasan: 'karena punya alergi'."
+    },
+    {
+      "id": "JFT-BG-066",
+      "question": "この<ruby>店<rt>みせ</rt></ruby>でおいしい（　　　）、<ruby>豆腐<rt>とうふ</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>です。",
+      "options": {
+        "A": "のに",
+        "B": "ので",
+        "C": "のは"
+      },
+      "correct_answer": "C",
+      "explanation": "のは menandai 'hal yang ~ adalah', menominalisasi klausa おいしい sebagai topik kalimat."
+    },
+    {
+      "id": "JFT-BG-067",
+      "question": "この<ruby>店<rt>みせ</rt></ruby>では<ruby>有名<rt>ゆうめい</rt></ruby>（　　　）、いつも<ruby>混<rt>こ</rt></ruby>んでいます。",
+      "options": {
+        "A": "なので",
+        "B": "だけど",
+        "C": "けど"
+      },
+      "correct_answer": "A",
+      "explanation": "有名 adalah kata sifat-na, sehingga perlu +な sebelum ので: 有名なので = 'karena terkenal'."
+    },
+    {
+      "id": "JFT-BG-068",
+      "question": "<ruby>肉<rt>にく</rt></ruby>を（　　　）から、<ruby>野菜<rt>やさい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れましょう。",
+      "options": {
+        "A": "<ruby>焼<rt>や</rt></ruby>き",
+        "B": "<ruby>焼<rt>や</rt></ruby>く",
+        "C": "<ruby>焼<rt>や</rt></ruby>いて"
+      },
+      "correct_answer": "C",
+      "explanation": "焼いて adalah bentuk -te dari 焼く, dipakai dalam pola '~てから' (setelah melakukan sesuatu)."
+    },
+    {
+      "id": "JFT-BG-069",
+      "question": "<ruby>私<rt>わたし</rt></ruby>はコーヒーにミルクを（　　　）<ruby>飲<rt>の</rt></ruby>みます。",
+      "options": {
+        "A": "<ruby>入<rt>い</rt></ruby>れないで",
+        "B": "<ruby>入<rt>い</rt></ruby>れなくて",
+        "C": "<ruby>入<rt>い</rt></ruby>れない"
+      },
+      "correct_answer": "A",
+      "explanation": "入れないで menyatakan 'tanpa melakukan', yaitu minum kopi tanpa menambahkan susu."
+    },
+    {
+      "id": "JFT-BG-070",
+      "question": "この<ruby>料理<rt>りょうり</rt></ruby>は、よく（　　　）、<ruby>焼<rt>や</rt></ruby>きます。",
+      "options": {
+        "A": "<ruby>混<rt>ま</rt></ruby>ぜるから",
+        "B": "<ruby>混<rt>ま</rt></ruby>ぜないから",
+        "C": "<ruby>混<rt>ま</rt></ruby>ぜてから"
+      },
+      "correct_answer": "C",
+      "explanation": "混ぜてから (setelah mencampur) menyatakan urutan tindakan sebelum memanggang."
+    },
+    {
+      "id": "JFT-BG-071",
+      "question": "その<ruby>料理<rt>りょうり</rt></ruby>は（　　　）、<ruby>食<rt>た</rt></ruby>べましょう。",
+      "options": {
+        "A": "ゆでて",
+        "B": "ゆでた",
+        "C": "ゆでない"
+      },
+      "correct_answer": "A",
+      "explanation": "ゆでて adalah bentuk -te yang menghubungkan dua tindakan berurutan: merebus lalu memakannya."
+    },
+    {
+      "id": "JFT-BG-072",
+      "question": "まだうどんを（　　　）だめです。",
+      "options": {
+        "A": "<ruby>入<rt>い</rt></ruby>れる",
+        "B": "<ruby>入<rt>い</rt></ruby>れちゃ",
+        "C": "<ruby>入<rt>い</rt></ruby>れた"
+      },
+      "correct_answer": "B",
+      "explanation": "入れちゃ adalah kontraksi dari 入れては, dipakai dalam pola '~ちゃだめです' (belum boleh dimasukkan)."
+    },
+    {
+      "id": "JFT-BG-073",
+      "question": "A:<ruby>焼肉<rt>やきにく</rt></ruby><ruby>定食<rt>ていしょく</rt></ruby>はいかがですか？B:じゃあ、（　　　）。",
+      "options": {
+        "A": "それにします",
+        "B": "そうです",
+        "C": "お<ruby>使<rt>つか</rt></ruby>いください"
+      },
+      "correct_answer": "A",
+      "explanation": "それにします adalah ungkapan umum untuk memilih/memutuskan sesuatu dari pilihan yang ditawarkan."
+    },
+    {
+      "id": "JFT-BG-074",
+      "question": "<ruby>私<rt>わたし</rt></ruby>の<ruby>町<rt>まち</rt></ruby>は（　　　）、とてもいい<ruby>街<rt>まち</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>有名<rt>ゆうめい</rt></ruby>ではなくて",
+        "B": "<ruby>有名<rt>ゆうめい</rt></ruby>なのに",
+        "C": "<ruby>有名<rt>ゆうめい</rt></ruby>ではないけど"
+      },
+      "correct_answer": "C",
+      "explanation": "~ではないけど menyatakan kontras: 'meskipun tidak terkenal, (tetapi) kota yang sangat bagus'."
+    },
+    {
+      "id": "JFT-BG-075",
+      "question": "インドネシアのウォノソボ（　　　）いう<ruby>町<rt>まち</rt></ruby>から<ruby>来<rt>き</rt></ruby>ました。",
+      "options": {
+        "A": "の",
+        "B": "と",
+        "C": "で"
+      },
+      "correct_answer": "B",
+      "explanation": "Pola 'nama+という+kata benda' dipakai untuk memperkenalkan nama tempat: 'kota bernama Wonosobo'."
+    },
+    {
+      "id": "JFT-BG-076",
+      "question": "<ruby>私<rt>わたし</rt></ruby>は<ruby>先週<rt>せんしゅう</rt></ruby><ruby>日本<rt>にほん</rt></ruby>に（　　　）ばかりです。",
+      "options": {
+        "A": "<ruby>来<rt>き</rt></ruby>て",
+        "B": "<ruby>来<rt>き</rt></ruby>た",
+        "C": "<ruby>来<rt>く</rt></ruby>る"
+      },
+      "correct_answer": "B",
+      "explanation": "Pola '~たばかりです' menyatakan 'baru saja melakukan'. 来たばかりです = 'baru saja tiba'."
+    },
+    {
+      "id": "JFT-BG-077",
+      "question": "<ruby>国<rt>くに</rt></ruby>では、<ruby>介護<rt>かいご</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を（　　　）。レストランの<ruby>仕事<rt>しごと</rt></ruby>ははじめてです。",
+      "options": {
+        "A": "するんです",
+        "B": "していました",
+        "C": "しませんか"
+      },
+      "correct_answer": "B",
+      "explanation": "していました (bentuk lampau sedang berlangsung) menyatakan pekerjaan yang dilakukan di masa lalu di negara asal."
+    },
+    {
+      "id": "JFT-BG-078",
+      "question": "ホーチミンは<ruby>大<rt>おお</rt></ruby>きい<ruby>街<rt>まち</rt></ruby>です。<ruby>私<rt>わたし</rt></ruby>の<ruby>町<rt>まち</rt></ruby>は（　　　）から、バスで1<ruby>時間<rt>じかん</rt></ruby>です。",
+      "options": {
+        "A": "そこ",
+        "B": "あそこ",
+        "C": "ここ"
+      },
+      "correct_answer": "A",
+      "explanation": "そこ merujuk pada tempat yang baru disebutkan sebelumnya (Ho Chi Minh)."
+    },
+    {
+      "id": "JFT-BG-079",
+      "question": "この<ruby>町<rt>まち</rt></ruby>は、<ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>観光<rt>かんこう</rt></ruby><ruby>地<rt>ち</rt></ruby>が（　　　）、とてもにぎやかです。",
+      "options": {
+        "A": "あるけど",
+        "B": "あって",
+        "C": "<ruby>多<rt>おお</rt></ruby>くなくて"
+      },
+      "correct_answer": "B",
+      "explanation": "あって (bentuk -te dari ある) menghubungkan alasan/penjelasan secara positif: 'ada tempat wisata terkenal, dan (karena itu) sangat ramai'."
+    },
+    {
+      "id": "JFT-BG-080",
+      "question": "<ruby>村田<rt>むらた</rt></ruby>さんはあそこで、コピーを（　　　）<ruby>人<rt>ひと</rt></ruby>です。",
+      "options": {
+        "A": "しない",
+        "B": "した",
+        "C": "している"
+      },
+      "correct_answer": "C",
+      "explanation": "している (bentuk plain, atributif) dipakai untuk menerangkan kata benda 人: 'orang yang sedang fotokopi'."
+    },
+    {
+      "id": "JFT-BG-081",
+      "question": "<ruby>加藤<rt>かとう</rt></ruby>さんは、（　　　）とても<ruby>高<rt>たか</rt></ruby>いです。",
+      "options": {
+        "A": "<ruby>背<rt>せ</rt></ruby>の",
+        "B": "<ruby>背<rt>せ</rt></ruby>が",
+        "C": "<ruby>背<rt>せ</rt></ruby>に"
+      },
+      "correct_answer": "B",
+      "explanation": "背が高い adalah ungkapan tetap untuk 'tinggi (badan)', menggunakan partikel が."
+    },
+    {
+      "id": "JFT-BG-082",
+      "question": "<ruby>三船<rt>みふね</rt></ruby><ruby>敏郎<rt>としお</rt></ruby>は、（　　　）、<ruby>演技<rt>えんぎ</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>です。",
+      "options": {
+        "A": "かっこいいけど",
+        "B": "かっこいいとか",
+        "C": "かっこいいし"
+      },
+      "correct_answer": "C",
+      "explanation": "し dipakai untuk menyebutkan beberapa alasan/sifat sekaligus: 'keren, dan (juga) pintar berakting'."
+    }
+  ],
+  "kaiwa_hyougen": [
+    {
+      "id": "JFT-KH-001",
+      "question": "A:このラーメン？もう（）。B:えっ？なんで？A:おなかが<ruby>痛<rt>いた</rt></ruby>いから、<ruby>辛<rt>から</rt></ruby>い<ruby>物<rt>もの</rt></ruby>が<ruby>食<rt>た</rt></ruby>べられない。",
+      "options": {
+        "A": "<ruby>食<rt>た</rt></ruby>べたくない",
+        "B": "<ruby>食<rt>た</rt></ruby>べる",
+        "C": "<ruby>食<rt>た</rt></ruby>べたい"
+      },
+      "correct_answer": "A",
+      "explanation": "食べたくない (tidak ingin makan) sesuai alasan berikutnya, yaitu perut sakit sehingga tidak bisa makan pedas."
+    },
+    {
+      "id": "JFT-KH-002",
+      "question": "A:ここはちょっと<ruby>暑<rt>あつ</rt></ruby>いですね。B:そうですね。<ruby>窓<rt>まど</rt></ruby>を（）か。A:ええ。お<ruby>願<rt>ねが</rt></ruby>いします。",
+      "options": {
+        "A": "あけている",
+        "B": "あけましょう",
+        "C": "あけました"
+      },
+      "correct_answer": "B",
+      "explanation": "あけましょう adalah bentuk ajakan (mari~) untuk menyarankan membuka jendela."
+    },
+    {
+      "id": "JFT-KH-003",
+      "question": "A:このじしょ、どうしますか。B:<ruby>終<rt>お</rt></ruby>わったら、<ruby>図書<rt>としょ</rt></ruby><ruby>館<rt>かん</rt></ruby>に（）くださいね。A:はい、<ruby>分<rt>わ</rt></ruby>かりました。",
+      "options": {
+        "A": "かえして",
+        "B": "かえす",
+        "C": "かえさないで"
+      },
+      "correct_answer": "A",
+      "explanation": "かえして adalah bentuk -te dari 返す, dipakai sebelum ください untuk permintaan sopan 'tolong kembalikan'."
+    },
+    {
+      "id": "JFT-KH-004",
+      "question": "A:<ruby>先生<rt>せんせい</rt></ruby>、この<ruby>薬<rt>くすり</rt></ruby>はいつ<ruby>飲<rt>の</rt></ruby>みますか。B:（）まえに、<ruby>飲<rt>の</rt></ruby>んでください。",
+      "options": {
+        "A": "あさごはんに",
+        "B": "あさごはんで",
+        "C": "あさごはんの"
+      },
+      "correct_answer": "C",
+      "explanation": "あさごはんの menghubungkan kata benda 朝ご飯 dengan まえに: '朝ご飯のまえに' = 'sebelum sarapan'."
+    },
+    {
+      "id": "JFT-KH-005",
+      "question": "A:<ruby>荷物<rt>にもつ</rt></ruby>はべっどのよこにおきますね。B:あ、そこに（）。テーブルの<ruby>下<rt>した</rt></ruby>においてください。",
+      "options": {
+        "A": "おきたいです",
+        "B": "おきました",
+        "C": "おかないでください"
+      },
+      "correct_answer": "C",
+      "explanation": "おかないでください berarti 'tolong jangan taruh (di situ)', sesuai kalimat berikutnya yang meminta ditaruh di tempat lain."
+    },
+    {
+      "id": "JFT-KH-006",
+      "question": "A:このドアに「<ruby>立ち入<rt>たちい</rt></ruby>り<ruby>禁止<rt>きんし</rt></ruby>」と<ruby>書<rt>か</rt></ruby>いてありますね。B:「<ruby>立ち入<rt>たちい</rt></ruby>り<ruby>禁止<rt>きんし</rt></ruby>」はどういう<ruby>意味<rt>いみ</rt></ruby>ですか。A:ここに（）といういみです。",
+      "options": {
+        "A": "はいらなければならない",
+        "B": "はいってもいい",
+        "C": "はいってはいけない"
+      },
+      "correct_answer": "C",
+      "explanation": "はいってはいけない berarti 'tidak boleh masuk', sesuai makna tanda 立ち入り禁止 (dilarang masuk)."
+    },
+    {
+      "id": "JFT-KH-007",
+      "question": "A:<ruby>昨日<rt>きのう</rt></ruby>の<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>使<rt>つか</rt></ruby>っていたしりょうがほしいんですが、コピーしてくれませんか。B:いいですよ。このメールを（）すぐコピーしますね。A:はい、お<ruby>願<rt>ねが</rt></ruby>いします。",
+      "options": {
+        "A": "かきおわったら",
+        "B": "かきおわりながら",
+        "C": "かきおわりしたら"
+      },
+      "correct_answer": "A",
+      "explanation": "かきおわったら (setelah selesai menulis) menyatakan urutan tindakan sebelum memfotokopi."
+    },
+    {
+      "id": "JFT-KH-008",
+      "question": "A:なんで<ruby>昨日<rt>きのう</rt></ruby>から<ruby>学校<rt>がっこう</rt></ruby>を<ruby>休<rt>やす</rt></ruby>んでいたの？B:ねつもあるし、せきもでるんだ。A:ああ、かぜなの？B:そうA:じゃ、ゆっくり<ruby>休<rt>やす</rt></ruby>んでね。（）。B:うん、ありがとう",
+      "options": {
+        "A": "よろしく",
+        "B": "おだいじに",
+        "C": "こちらこそ"
+      },
+      "correct_answer": "B",
+      "explanation": "おだいじに adalah ungkapan umum untuk mendoakan lekas sembuh."
+    },
+    {
+      "id": "JFT-KH-009",
+      "question": "A: これ、どうぞ めしあがってください。\nB: はい、（   ）。",
+      "options": {
+        "A": "いただきます",
+        "B": "おさきにどうぞ",
+        "C": "おせわになります"
+      },
+      "correct_answer": "A",
+      "explanation": "いただきます diucapkan sebelum makan sebagai ungkapan terima kasih/kesopanan."
+    },
+    {
+      "id": "JFT-KH-010",
+      "question": "A:もう7<ruby>時<rt>じ</rt></ruby>ですよ、いっしょに<ruby>帰<rt>かえ</rt></ruby>りませんか。B:すぐ<ruby>帰<rt>かえ</rt></ruby>りたいんですけど、<ruby>仕事<rt>しごと</rt></ruby>はまだ<ruby>終<rt>お</rt></ruby>わっていません。A:あ、（）。B:いいえ、もうすぐ<ruby>終<rt>お</rt></ruby>わるから、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+      "options": {
+        "A": "<ruby>手伝<rt>てつだ</rt></ruby>ってください",
+        "B": "<ruby>手伝<rt>てつだ</rt></ruby>っていますか",
+        "C": "<ruby>手伝<rt>てつだ</rt></ruby>いましょうか"
+      },
+      "correct_answer": "C",
+      "explanation": "手伝いましょうか berarti 'boleh saya bantu?', sesuai tawaran bantuan karena pekerjaan B belum selesai."
+    },
+    {
+      "id": "JFT-KH-011",
+      "question": "A:<ruby>元気<rt>げんき</rt></ruby>がなさそうですね。（）。B:<ruby>最近<rt>さいきん</rt></ruby><ruby>働<rt>はたら</rt></ruby>きすぎるので、<ruby>疲<rt>つか</rt></ruby>れやすくなりました。A:<ruby>健康<rt>けんこう</rt></ruby>は<ruby>大事<rt>だいじ</rt></ruby>ですね。<ruby>体<rt>からだ</rt></ruby>を<ruby>大切<rt>たいせつ</rt></ruby>にしましょう。",
+      "options": {
+        "A": "どうしたんですか",
+        "B": "どうやってですか",
+        "C": "どうすればいいですか"
+      },
+      "correct_answer": "A",
+      "explanation": "どうしたんですか dipakai untuk menanyakan 'ada apa/kenapa' saat melihat seseorang terlihat lesu."
+    },
+    {
+      "id": "JFT-KH-012",
+      "question": "A:<ruby>長<rt>なが</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby><ruby>会<rt>あ</rt></ruby>っていませんでしたね。B:そうですね。A:<ruby>仕事<rt>しごと</rt></ruby>はどうですかB:（）、うまくいきました。A:よかったですね",
+      "options": {
+        "A": "おかげさまで",
+        "B": "どういたしまして",
+        "C": "ごちそうさまでした"
+      },
+      "correct_answer": "A",
+      "explanation": "おかげさまで adalah ungkapan sopan yang berarti 'berkat (doa/perhatian Anda)', dipakai sebagai jawaban positif atas pertanyaan kabar."
+    },
+    {
+      "id": "JFT-KH-013",
+      "question": "A:<ruby>日本<rt>にほん</rt></ruby><ruby>語<rt>ご</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>ですね。どのぐらい<ruby>勉強<rt>べんきょう</rt></ruby>しましたか。B:いいえ、（）。1<ruby>年間<rt>ねんかん</rt></ruby><ruby>半<rt>はん</rt></ruby>ぐらい<ruby>勉強<rt>べんきょう</rt></ruby>しました。",
+      "options": {
+        "A": "わかりません",
+        "B": "まだまだです",
+        "C": "こちらこそ"
+      },
+      "correct_answer": "B",
+      "explanation": "まだまだです adalah ungkapan merendah saat menerima pujian, berarti 'masih jauh dari sempurna'."
+    },
+    {
+      "id": "JFT-KH-014",
+      "question": "A:<ruby>好<rt>す</rt></ruby>きなことは<ruby>何<rt>なん</rt></ruby>ですか。B:（）。<ruby>好<rt>す</rt></ruby>きなことは、<ruby>食<rt>た</rt></ruby>べることです。いろいろな<ruby>日本<rt>にほん</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べるのが<ruby>好<rt>す</rt></ruby>きです。A:ああ、そうなんですか。",
+      "options": {
+        "A": "もんだいないんです",
+        "B": "それじゃ",
+        "C": "<ruby>特<rt>とく</rt></ruby>にないですね"
+      },
+      "correct_answer": "C",
+      "explanation": "特にないですね dipakai sebagai basa-basi merendah sebelum akhirnya menyebutkan hal yang disukai (makan)."
+    },
+    {
+      "id": "JFT-KH-015",
+      "question": "A:よかったら、この<ruby>料理<rt>りょうり</rt></ruby>、<ruby>食<rt>た</rt></ruby>べてみてください。B:ありがとうございます。（）。",
+      "options": {
+        "A": "おねがいします。",
+        "B": "いただきます",
+        "C": "おつかれさまでした"
+      },
+      "correct_answer": "B",
+      "explanation": "いただきます diucapkan sebagai ungkapan sebelum mulai makan/mencicipi makanan yang ditawarkan."
+    }
+  ],
+  "choukai": [
+    {
+      "id": "JFT-CK-001",
+      "question": "<ruby>女の子<rt>おんなのこ</rt></ruby>のしゅみは<ruby>何<rt>なん</rt></ruby>ですか。",
+      "options": {
+        "A": "<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くことです",
+        "B": "アニメを<ruby>見<rt>み</rt></ruby>ることです",
+        "C": "スポーツをすることです"
+      },
+      "correct_answer": "C",
+      "explanation": "Dalam naskah, gadis tersebut menjawab bahwa hobinya adalah olahraga (テニス/tenis), sesuai naskah audio yang dibuat."
+    },
+    {
+      "id": "JFT-CK-002",
+      "question": "かとうさんはどのひとですか。",
+      "options": {
+        "A": "<ruby>髪<rt>かみ</rt></ruby>が<ruby>短<rt>みじか</rt></ruby>くて、<ruby>髭<rt>ひげ</rt></ruby>をはやしている<ruby>人<rt>ひと</rt></ruby>です",
+        "B": "<ruby>髪<rt>かみ</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くて、<ruby>髭<rt>ひげ</rt></ruby>をはやしている<ruby>人<rt>ひと</rt></ruby>です",
+        "C": "<ruby>髪<rt>かみ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くて、<ruby>髭<rt>ひげ</rt></ruby>をはやしている<ruby>人<rt>ひと</rt></ruby>です"
+      },
+      "correct_answer": "A",
+      "explanation": "Dalam naskah, Kato-san dijelaskan sebagai orang berambut pendek dan berjenggot."
+    },
+    {
+      "id": "JFT-CK-003",
+      "question": "<ruby>七夕<rt>たなばた</rt></ruby>まつりはいつですか。",
+      "options": {
+        "A": "7<ruby>月<rt>がつ</rt></ruby>7<ruby>日<rt>か</rt></ruby>",
+        "B": "4<ruby>月<rt>がつ</rt></ruby>7<ruby>日<rt>か</rt></ruby>",
+        "C": "9<ruby>月<rt>がつ</rt></ruby>7<ruby>日<rt>か</rt></ruby>"
+      },
+      "correct_answer": "A",
+      "explanation": "Dalam naskah, disebutkan festival Tanabata jatuh pada tanggal 7 Juli."
+    },
+    {
+      "id": "JFT-CK-004",
+      "question": "おみまいのために、<ruby>何<rt>なん</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったらいいですか。",
+      "options": {
+        "A": "<ruby>病気<rt>びょうき</rt></ruby>の<ruby>友<rt>とも</rt></ruby>だちがほしいもののほうがいいです。",
+        "B": "はなたばのほうがいいです。",
+        "C": "お<ruby>菓子<rt>かし</rt></ruby>と<ruby>果物<rt>くだもの</rt></ruby>のほうがいいです。"
+      },
+      "correct_answer": "C",
+      "explanation": "Dalam naskah, disarankan membawa kue dan buah untuk menjenguk orang sakit."
+    },
+    {
+      "id": "JFT-CK-005",
+      "question": "おみまいのとき、どんな<ruby>花<rt>はな</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>ったらいいですか。",
+      "options": {
+        "A": "<ruby>花<rt>はな</rt></ruby>を<ruby>持<rt>も</rt></ruby>たないほうがいいです。",
+        "B": "はなたばのほうがいいです。",
+        "C": "はちうえの<ruby>花<rt>はな</rt></ruby>のほうがいいです。"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, disarankan membawa buket bunga (bukan bunga pot), karena bunga pot dianggap kurang baik (berkonotasi 'akar menempel' / rawat inap lama)."
+    },
+    {
+      "id": "JFT-CK-006",
+      "question": "チケット<ruby>売り場<rt>うりば</rt></ruby>で<ruby>何<rt>なん</rt></ruby>のチケットを<ruby>買<rt>か</rt></ruby>いますか。",
+      "options": {
+        "A": "<ruby>博物<rt>はくぶつ</rt></ruby><ruby>館<rt>かん</rt></ruby>と<ruby>美術<rt>びじゅつ</rt></ruby><ruby>館<rt>かん</rt></ruby>のチケットを<ruby>買<rt>か</rt></ruby>います。",
+        "B": "<ruby>博物<rt>はくぶつ</rt></ruby><ruby>館<rt>かん</rt></ruby>のチケットを<ruby>買<rt>か</rt></ruby>います。",
+        "C": "<ruby>美術<rt>びじゅつ</rt></ruby><ruby>館<rt>かん</rt></ruby>のチケットを<ruby>買<rt>か</rt></ruby>います。"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, orang tersebut hanya membeli tiket museum, bukan tiket galeri seni."
+    },
+    {
+      "id": "JFT-CK-007",
+      "question": "<ruby>博物<rt>はくぶつ</rt></ruby><ruby>館<rt>かん</rt></ruby>では<ruby>写真<rt>しゃしん</rt></ruby>をとることができますか。",
+      "options": {
+        "A": "はい、できます。",
+        "B": "いいえ、できません。"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, petugas menjelaskan bahwa memotret di dalam museum tidak diperbolehkan."
+    },
+    {
+      "id": "JFT-CK-008",
+      "question": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>はくうきを<ruby>入<rt>い</rt></ruby>れるとき、<ruby>何<rt>なん</rt></ruby>をしますか。",
+      "options": {
+        "A": "タイヤのキャップをはずさなきゃ。",
+        "B": "あぶらをささなきゃ。",
+        "C": "タイヤのキャップをはさまなきゃ。"
+      },
+      "correct_answer": "A",
+      "explanation": "Dalam naskah, langkah pertama mengisi angin ban adalah melepas tutup pentil ban terlebih dahulu."
+    },
+    {
+      "id": "JFT-CK-009",
+      "question": "<ruby>女<rt>おんな</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>は<ruby>何<rt>なん</rt></ruby>で<ruby>払<rt>はら</rt></ruby>いますか。",
+      "options": {
+        "A": "<ruby>無料<rt>むりょう</rt></ruby>です。",
+        "B": "ちゃくばらいで<ruby>払<rt>はら</rt></ruby>います。",
+        "C": "もとばらいで<ruby>払<rt>はら</rt></ruby>います。"
+      },
+      "correct_answer": "C",
+      "explanation": "Dalam naskah, orang tersebut memilih membayar di muka (元払い), bukan bayar di tempat tujuan (着払い)."
+    },
+    {
+      "id": "JFT-CK-010",
+      "question": "<ruby>何<rt>なん</rt></ruby>についてお<ruby>知<rt>し</rt></ruby>らせですか。",
+      "options": {
+        "A": "<ruby>火災<rt>かさい</rt></ruby>",
+        "B": "<ruby>台風<rt>たいふう</rt></ruby>",
+        "C": "<ruby>地震<rt>じしん</rt></ruby>"
+      },
+      "correct_answer": "B",
+      "explanation": "Pengumuman dalam naskah membahas topan (台風) yang mendekat."
+    },
+    {
+      "id": "JFT-CK-011",
+      "question": "<ruby>大変<rt>たいへん</rt></ruby>だったのは<ruby>何<rt>なん</rt></ruby>ですか。",
+      "options": {
+        "A": "<ruby>火災<rt>かさい</rt></ruby>",
+        "B": "<ruby>台風<rt>たいふう</rt></ruby>",
+        "C": "<ruby>地震<rt>じしん</rt></ruby>"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, disebutkan topan semalam menyebabkan kereta berhenti dan menyulitkan warga."
+    },
+    {
+      "id": "JFT-CK-012",
+      "question": "<ruby>困<rt>こま</rt></ruby>っているのはなんですか。",
+      "options": {
+        "A": "<ruby>電気<rt>でんき</rt></ruby>",
+        "B": "<ruby>食べ物<rt>たべもの</rt></ruby>",
+        "C": "スーパー"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, warga kesulitan membeli makanan di supermarket akibat topan."
+    },
+    {
+      "id": "JFT-CK-013",
+      "question": "アセップさんはどのぐらい<ruby>日本<rt>にほん</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいますか。",
+      "options": {
+        "A": "1<ruby>年<rt>ねん</rt></ruby>",
+        "B": "2<ruby>年<rt>ねん</rt></ruby>",
+        "C": "3<ruby>年<rt>ねん</rt></ruby>"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, Asep-san menjawab sudah 2 tahun tinggal di Jepang."
+    },
+    {
+      "id": "JFT-CK-014",
+      "question": "アセップさんは<ruby>日本<rt>にほん</rt></ruby><ruby>語<rt>ご</rt></ruby>がわかるように、<ruby>何<rt>なん</rt></ruby>をしますか。",
+      "options": {
+        "A": "ドラマを<ruby>見<rt>み</rt></ruby>ます。",
+        "B": "<ruby>日本<rt>にほん</rt></ruby><ruby>人<rt>にん</rt></ruby>と<ruby>会話<rt>かいわ</rt></ruby><ruby>練習<rt>れんしゅう</rt></ruby>をします。",
+        "C": "まんがを<ruby>読<rt>よ</rt></ruby>みます。"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam naskah, Asep-san menjelaskan bahwa dia berlatih percakapan dengan orang Jepang setiap hari."
+    }
+  ],
+  "dokkai": [
+    {
+      "id": "JFT-DK-001",
+      "question": "<ruby>山田<rt>やまだ</rt></ruby>さんは<ruby>星出<rt>ほしで</rt></ruby><ruby>彰彦<rt>あきひこ</rt></ruby>にどうして<ruby>勉強<rt>べんきょう</rt></ruby>のことを<ruby>聞<rt>き</rt></ruby>きますか。",
+      "options": {
+        "A": "けんきゅうしゃになりたいと<ruby>思<rt>おも</rt></ruby>います。",
+        "B": "<ruby>宇宙<rt>うちゅう</rt></ruby><ruby>飛行<rt>ひこう</rt></ruby><ruby>士<rt>し</rt></ruby>になりたいと<ruby>思<rt>おも</rt></ruby>います。",
+        "C": "<ruby>英語<rt>えいご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>したいと<ruby>思<rt>おも</rt></ruby>います。"
+      },
+      "correct_answer": "B",
+      "explanation": "Dalam surat, Yamada Taro menulis '僕も宇宙飛行士になりたいんですが、どんな勉強をしたらいいですか' — dia ingin menjadi astronot, sehingga bertanya soal belajar apa."
+    },
+    {
+      "id": "JFT-DK-002",
+      "question": "<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>びたいです。ドラえもんは<ruby>何<rt>なん</rt></ruby>をとればいいですか。",
+      "options": {
+        "A": "タイムテレビ。",
+        "B": "タケコプター。",
+        "C": "どこでもドア。"
+      },
+      "correct_answer": "B",
+      "explanation": "Bacaan menyebutkan 'タケコプターを頭に付けると、自由に空を飛べます' — Takecopter dipasang di kepala agar bisa terbang bebas."
+    },
+    {
+      "id": "JFT-DK-003",
+      "question": "<ruby>地震<rt>じしん</rt></ruby>がいつ<ruby>起<rt>お</rt></ruby>こりましたか。",
+      "options": {
+        "A": "けさ5<ruby>時<rt>じ</rt></ruby>46<ruby>分<rt>ふん</rt></ruby>。",
+        "B": "あさ5<ruby>時<rt>じ</rt></ruby>46<ruby>分<rt>ふん</rt></ruby>。",
+        "C": "おととい5<ruby>時<rt>じ</rt></ruby>46<ruby>分<rt>ふん</rt></ruby>。"
+      },
+      "correct_answer": "A",
+      "explanation": "Bacaan dimulai dengan 'けさ5時46分に大きい地震がありました' — gempa terjadi pagi ini (けさ) pukul 5:46."
+    },
+    {
+      "id": "JFT-DK-004",
+      "question": "<ruby>夢<rt>ゆめ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>何<rt>なん</rt></ruby>がありますか。",
+      "options": {
+        "A": "<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>に<ruby>地球<rt>ちきゅう</rt></ruby>があります。",
+        "B": "<ruby>部屋<rt>へや</rt></ruby>はいろいろなものが<ruby>掛<rt>か</rt></ruby>けてあります。",
+        "C": "<ruby>机<rt>つくえ</rt></ruby>やいすなどがあります。"
+      },
+      "correct_answer": "A",
+      "explanation": "Dalam mimpi, tokoh melihat '窓の外に地球が見えました' (dari jendela terlihat bumi), menunjukkan dia berada di bulan."
+    },
+    {
+      "id": "JFT-DK-005",
+      "question": "「<ruby>私<rt>わたし</rt></ruby>」はどうして、「こんなうちは<ruby>嫌<rt>いや</rt></ruby>だ」と<ruby>言<rt>い</rt></ruby>いましたか。",
+      "options": {
+        "A": "<ruby>夢<rt>ゆめ</rt></ruby>の<ruby>見<rt>み</rt></ruby>たうちでは<ruby>本棚<rt>ほんだな</rt></ruby>に<ruby>好<rt>す</rt></ruby>きな<ruby>本<rt>ほん</rt></ruby>がありませんでしたから。",
+        "B": "<ruby>窓<rt>まど</rt></ruby>の<ruby>外<rt>そと</rt></ruby>に<ruby>地球<rt>ちきゅう</rt></ruby>が<ruby>見<rt>み</rt></ruby>えましたから。",
+        "C": "<ruby>月<rt>つき</rt></ruby>のうちはとてもこわかったですから。"
+      },
+      "correct_answer": "A",
+      "explanation": "Bacaan menyebutkan kamar dalam mimpi itu kosong (tidak ada meja, kursi, atau hiasan), sedangkan setelah bangun disebutkan 'カレンダーも掛けてあります。本棚に好きな本がいろいろ並べてあります' — jadi rumah impian tidak punya rak buku dengan buku favorit, itulah alasannya dianggap tidak menyenangkan."
+    },
+    {
+      "id": "JFT-DK-006",
+      "question": "この<ruby>人<rt>ひと</rt></ruby>は<ruby>今<rt>いま</rt></ruby>どこに<ruby>住<rt>す</rt></ruby>んでいますか。",
+      "options": {
+        "A": "<ruby>東京<rt>とうきょう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+        "B": "<ruby>九州<rt>きゅうしゅう</rt></ruby>に<ruby>住<rt>す</rt></ruby>んでいます。",
+        "C": "<ruby>田舎<rt>いなか</rt></ruby>にすんでいます。"
+      },
+      "correct_answer": "A",
+      "explanation": "Bacaan menyebutkan '高校を卒業して、東京へ来てから、もう10年になる。今自動車会社で働いている' — orang ini sekarang tinggal dan bekerja di Tokyo."
+    },
+    {
+      "id": "JFT-DK-007",
+      "question": "この<ruby>人<rt>ひと</rt></ruby>は<ruby>田舎<rt>いなか</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>って、<ruby>何<rt>なん</rt></ruby>をしますか。",
+      "options": {
+        "A": "「<ruby>山<rt>やま</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby>」をいつか<ruby>作<rt>つく</rt></ruby>ります。",
+        "B": "<ruby>緑<rt>みどり</rt></ruby>の<ruby>山<rt>やま</rt></ruby>を<ruby>思い出<rt>おもいだ</rt></ruby>します。",
+        "C": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>家<rt>いえ</rt></ruby>を<ruby>建<rt>た</rt></ruby>てます。"
+      },
+      "correct_answer": "A",
+      "explanation": "Bacaan menyebutkan rencana orang ini: 'いつか作ろうと思っている「山の学校」' — ingin membuat 'Sekolah Gunung' suatu saat nanti setelah pulang ke desa."
+    },
+    {
+      "id": "JFT-DK-008",
+      "question": "この<ruby>人<rt>ひと</rt></ruby>はどうして<ruby>田舎<rt>いなか</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>は<ruby>嫌<rt>いや</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>いましたか。",
+      "options": {
+        "A": "<ruby>生活<rt>せいかつ</rt></ruby>は<ruby>便利<rt>べんり</rt></ruby>ですから。",
+        "B": "<ruby>村人<rt>むらびと</rt></ruby>はやさしいですから。",
+        "C": "<ruby>映画<rt>えいが</rt></ruby><ruby>館<rt>かん</rt></ruby>とレストランがありませんから。"
+      },
+      "correct_answer": "C",
+      "explanation": "Bacaan menyebutkan alasannya: '映画館もないし、レストランもないし、田舎の生活は嫌だと思った' — karena tidak ada bioskop dan restoran di desa."
+    },
+    {
+      "id": "JFT-DK-009",
+      "question": "<ruby>昔<rt>むかし</rt></ruby>、<ruby>遠<rt>とお</rt></ruby>い<ruby>所<rt>ところ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くとき、<ruby>何<rt>なん</rt></ruby>で<ruby>行<rt>い</rt></ruby>きましたか。",
+      "options": {
+        "A": "<ruby>小<rt>ちい</rt></ruby>さい<ruby>船<rt>ふね</rt></ruby>だけで<ruby>行<rt>い</rt></ruby>きました。",
+        "B": "<ruby>馬<rt>うま</rt></ruby>や<ruby>小<rt>ちい</rt></ruby>さい<ruby>船<rt>ふね</rt></ruby>で<ruby>行<rt>い</rt></ruby>きました。",
+        "C": "<ruby>歩<rt>ある</rt></ruby>いてだけで、<ruby>行<rt>い</rt></ruby>きました。"
+      },
+      "correct_answer": "B",
+      "explanation": "Bacaan menyebutkan '昔は遠い所へも歩いて行きました。馬や小さい船は使っていましたが' — dulu orang pergi jauh dengan berjalan kaki, kuda, atau perahu kecil."
+    },
+    {
+      "id": "JFT-DK-010",
+      "question": "「<ruby>次<rt>つぎ</rt></ruby>の<ruby>夢<rt>ゆめ</rt></ruby>は<ruby>宇宙<rt>うちゅう</rt></ruby>です」とはどういう<ruby>意味<rt>いみ</rt></ruby>ですか。",
+      "options": {
+        "A": "<ruby>馬<rt>うま</rt></ruby>と<ruby>小<rt>ちい</rt></ruby>さい<ruby>船<rt>ふね</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うことを<ruby>願<rt>ねが</rt></ruby>います。",
+        "B": "だれでも<ruby>宇宙<rt>うちゅう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>けることを<ruby>願<rt>ねが</rt></ruby>います。",
+        "C": "たくさんのものが<ruby>運<rt>はこ</rt></ruby>べることを<ruby>願<rt>ねが</rt></ruby>います。"
+      },
+      "correct_answer": "B",
+      "explanation": "Bacaan menutup dengan 'だれでも宇宙へ行けるようになるでしょうか' — harapan agar suatu saat siapa pun bisa pergi ke luar angkasa."
+    },
+    {
+      "id": "JFT-DK-011",
+      "question": "いつがいちばん<ruby>寒<rt>さむ</rt></ruby>いですか。",
+      "options": {
+        "A": "<ruby>午後<rt>ごご</rt></ruby>12<ruby>時<rt>じ</rt></ruby>。",
+        "B": "<ruby>午前<rt>ごぜん</rt></ruby>6<ruby>時<rt>じ</rt></ruby>。",
+        "C": "<ruby>午前<rt>ごぜん</rt></ruby>00<ruby>時<rt>じ</rt></ruby>。"
+      },
+      "correct_answer": "C",
+      "explanation": "Berdasarkan grafik suhu, titik terendah (1°C) tercatat pada jam terakhir (00:00 / tengah malam), jadi waktu paling dingin adalah pukul 00:00."
+    },
+    {
+      "id": "JFT-DK-012",
+      "question": "<ruby>合気<rt>あいき</rt></ruby><ruby>道<rt>どう</rt></ruby><ruby>体験<rt>たいけん</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>の<ruby>費用<rt>ひよう</rt></ruby>はいくらですか。",
+      "options": {
+        "A": "0<ruby>円<rt>えん</rt></ruby>",
+        "B": "800<ruby>円<rt>えん</rt></ruby>",
+        "C": "3000<ruby>円<rt>えん</rt></ruby>。"
+      },
+      "correct_answer": "A",
+      "explanation": "Brosur menyebutkan kelas percobaan Aikido dengan '費用：無料' (biaya: gratis), jadi jawabannya 0 yen."
+    },
+    {
+      "id": "JFT-DK-013",
+      "question": "<ruby>料理<rt>りょうり</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何<rt>なん</rt></ruby><ruby>回<rt>かい</rt></ruby>のコースですか。",
+      "options": {
+        "A": "2<ruby>回<rt>かい</rt></ruby>",
+        "B": "3<ruby>回<rt>かい</rt></ruby>",
+        "C": "4<ruby>回<rt>かい</rt></ruby>。"
+      },
+      "correct_answer": "C",
+      "explanation": "Brosur menyebutkan kedua jadwal kelas memasak (Kamis dan Jumat) sama-sama '全4回' (total 4 kali pertemuan)."
+    }
+  ]
+}

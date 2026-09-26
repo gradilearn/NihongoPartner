@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Partner AI</title>
+
+<link rel="icon" type="image/png" href="iconweb.png">
+
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/chatai.css">
+<link rel="stylesheet" href="css/native-safe-area.css">
+
+<style>
+  /* Kunci lebar viewport untuk menghindari pergeseran tata letak halaman chat */
+  html, body {
+      max-width: 100% !important;
+      width: 100% !important;
+      overflow-x: hidden !important;
+      position: relative !important;
+      margin: 0 !important;
+      padding: 0 !important;
+  }
+  .chatai-wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+  }
+</style>
+</head>
+<body class="md-page">
+
+<div id="chatai-root"></div>
+
+<!-- Scripts -->
+<script src="js/theme.js"></script>
+<script src="js/native.js"></script>
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/views/chatai-view.js"></script>
+<!-- LOGIKA PENGAMAN STATUS OFFLINE -->
+<script src="js/offline-handler.js"></script>
+
+</body>
+</html>

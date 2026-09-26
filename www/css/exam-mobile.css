@@ -1,0 +1,387 @@
+/*
+  exam-mobile.css
+  Layout ruang ujian CBT mobile-first, menggantikan gaya desktop
+  "Prometric terminal" (sidebar permanen, header 3 baris) yang sebelumnya
+  dipakai. SEMUA nama class/id di file ini adalah yang DIBACA/DITULIS
+  langsung oleh js/exam.js -- jangan mengganti nama class tanpa mengecek
+  js/exam.js dulu (lihat komentar di exam.html).
+
+  Mendukung light & dark lewat var(--md-*) dari design-tokens.css.
+*/
+
+* { box-sizing: border-box; }
+
+.exam-body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--md-background);
+    color: var(--md-on-surface);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
+}
+
+/* ===================== TOP BAR ===================== */
+.exam-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--md-surface);
+    border-bottom: 1px solid var(--md-outline);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.exam-icon-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.exam-icon-btn:active { background: var(--md-outline); }
+
+.exam-topbar-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.exam-timer {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--md-on-surface);
+}
+
+.exam-progress-text {
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* ===================== QUESTION AREA ===================== */
+.exam-question-area {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.exam-question-card {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-md);
+    box-shadow: var(--md-shadow-1);
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.question-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.question-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    color: rgb(30, 30, 30);
+}
+
+.category-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    white-space: nowrap;
+}
+
+.question-body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--md-on-surface);
+    margin-bottom: 18px;
+}
+
+.question-body ruby rt {
+    font-size: .6em;
+    color: var(--md-on-surface-variant);
+}
+
+/* ===================== OPTIONS ===================== */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    border: 1.5px solid var(--md-outline);
+    border-radius: var(--md-radius-sm);
+    background: var(--md-surface);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .12s ease, background-color .12s ease;
+}
+
+.option-row:active { background: var(--md-surface-variant); }
+
+.option-row.selected {
+    border-color: var(--md-primary);
+    background: var(--md-primary-container);
+}
+
+.option-badge {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.option-row.selected .option-badge {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+}
+
+.option-text { color: var(--md-on-surface); flex: 1; }
+
+/* ===================== BOTTOM BAR ===================== */
+.exam-bottombar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    background: var(--md-surface);
+    border-top: 1px solid var(--md-outline);
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+}
+
+.btn-nav {
+    border: none;
+    border-radius: var(--md-radius-sm);
+    padding: 13px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-nav.btn-secondary {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+    flex: 0 0 52px;
+}
+
+.btn-nav.btn-flag {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+    flex: 1;
+}
+
+.btn-nav.btn-flag.flagged {
+    background: #fff3cd;
+    color: #92720b;
+}
+[data-theme="dark"] .btn-nav.btn-flag.flagged {
+    background: #4a3c0a;
+    color: #ffd76a;
+}
+
+.btn-nav.btn-primary,
+.btn-nav.btn-submit {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    flex: 2;
+}
+
+/* ===================== NAV SHEET (dulunya sidebar permanen) ===================== */
+.exam-nav-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+}
+
+.exam-nav-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.exam-nav-sheet__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 70vh;
+    background: var(--md-surface);
+    border-radius: 20px 20px 0 0;
+    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition: transform .2s ease;
+    overflow-y: auto;
+}
+
+.exam-nav-sheet.open { pointer-events: auto; }
+.exam-nav-sheet.open .exam-nav-sheet__backdrop { opacity: 1; }
+.exam-nav-sheet.open .exam-nav-sheet__panel { transform: translateY(0); }
+
+.exam-nav-sheet__handle {
+    width: 36px;
+    height: 4px;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-outline);
+    margin: 6px auto 14px;
+}
+
+.exam-nav-sheet__panel h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+    color: var(--md-on-surface);
+}
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.grid-item {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+}
+
+.grid-item.sudah { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.grid-item.ragu { background: #fff3cd; color: #92720b; }
+[data-theme="dark"] .grid-item.ragu { background: #4a3c0a; color: #ffd76a; }
+.grid-item.aktif { border-color: var(--md-primary); }
+
+.grid-legend {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--md-on-surface-variant);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--md-surface-variant);
+}
+.legend-color.sudah { background: var(--md-primary-container); }
+.legend-color.ragu { background: #fff3cd; }
+[data-theme="dark"] .legend-color.ragu { background: #4a3c0a; }
+
+.btn-finish-early {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--md-radius-sm);
+    background: var(--md-danger);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ===================== PAUSE OVERLAY ===================== */
+.pause-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.55);
+    padding: 20px;
+}
+
+.pause-overlay.active { display: flex; }
+
+.pause-card {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    border-radius: var(--md-radius-md);
+    padding: 28px 24px;
+    text-align: center;
+    max-width: 320px;
+}
+
+.pause-card h2 { margin: 0 0 8px; font-size: 20px; }
+.pause-card p { margin: 0 0 20px; color: var(--md-on-surface-variant); font-size: 13px; }
+
+.btn-resume {
+    border: none;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    padding: 12px 28px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.paused .exam-question-area,
+body.paused .exam-bottombar {
+    filter: blur(4px);
+    pointer-events: none;
+}

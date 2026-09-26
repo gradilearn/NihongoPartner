@@ -1,0 +1,71 @@
+/*
+  reskin-dashboard.css
+  Lapisan override MODE GELAP + polish MD3 untuk dashboard.html (main.css)
+  dan index/pilih-bidang.html (home.css).
+  Hanya aktif saat [data-theme="dark"] -- tampilan mode terang TIDAK berubah
+  sama sekali dari sebelumnya, sehingga tidak ada risiko regresi visual
+  pada mode default.
+*/
+
+[data-theme="dark"] body {
+    background-color: var(--md-background);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .container {
+    background: rgba(20, 22, 17, .55);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+[data-theme="dark"] .stat-card {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .stat-card h3 { color: var(--md-on-surface-variant); }
+[data-theme="dark"] .stat-card p  { color: var(--md-primary); }
+
+
+[data-theme="dark"] .history-section h2 { color: var(--md-on-surface); }
+
+[data-theme="dark"] .table-responsive { background: var(--md-surface); }
+
+[data-theme="dark"] table { color: var(--md-on-surface); }
+
+[data-theme="dark"] th {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface-variant);
+}
+
+[data-theme="dark"] th, [data-theme="dark"] td {
+    border-bottom: 1px solid var(--md-outline);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] #modal-info { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] .btn-secondary {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+}
+
+/* ===== index.html / pilih-bidang.html (home.css) ===== */
+[data-theme="dark"] .simulation-card {
+    background: var(--md-surface) !important;
+    color: var(--md-on-surface) !important;
+}
+
+[data-theme="dark"] .card-body h2,
+[data-theme="dark"] .jp-title {
+    color: var(--md-on-surface) !important;
+}
+
+[data-theme="dark"] .card-body p,
+[data-theme="dark"] .info-box span {
+    color: var(--md-on-surface-variant) !important;
+}

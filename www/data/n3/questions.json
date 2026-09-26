@@ -1,0 +1,65 @@
+{
+  "moji_goi": [
+    {
+      "id": "N3-MG-001",
+      "question": "この<ruby>問題<rt>もんだい</rt></ruby>は<ruby>複雑<rt>ふくざつ</rt></ruby>すぎて、なかなか<ruby>理解<rt>りかい</rt></ruby>できません。「複雑」の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものを一つ選びなさい。",
+      "options": {
+        "A": "ふくざつ",
+        "B": "ふくさつ",
+        "C": "ほうざつ"
+      },
+      "correct_answer": "A",
+      "explanation": "「複雑」の正しい読み方は「ふくざつ」です。"
+    },
+    {
+      "id": "N3-MG-002",
+      "question": "まわりの人がたくさん<ruby>見<rt>み</rt></ruby>ていたので、とても（　　）して話せませんでした。カッコに入る最も適切な言葉を一つ選びなさい。",
+      "options": {
+        "A": "<ruby>解決<rt>かいけつ</rt></ruby>",
+        "B": "<ruby>緊張<rt>きんちょう</rt></ruby>",
+        "C": "<ruby>態度<rt>たいど</rt></ruby>"
+      },
+      "correct_answer": "B",
+      "explanation": "Kalimat tersebut berarti \"Banyak orang melihat, sehingga saya sangat gugup (緊張) dan tidak bisa berbicara.\""
+    }
+  ],
+
+  "bunpou": [
+    {
+      "id": "N3-BP-001",
+      "question": "熱がまだ下がらないので、今日は仕事を休む（　　）いかない。カッコに入る最も適切な文法を一つ選びなさい。",
+      "options": {
+        "A": "わけには",
+        "B": "はずには",
+        "C": "ことに"
+      },
+      "correct_answer": "A",
+      "explanation": "Tata bahasa 「～わけにはいかない」 memiliki arti \"tidak boleh tidak\" atau \"harus (karena alasan moral/situasi tertentu)\"."
+    },
+    {
+      "id": "N3-BP-002",
+      "question": "この本はまだ（　　）ばかりなので、内容はよく覚えていません。カッコに入る最も適切な接続表現を一つ選びなさい。",
+      "options": {
+        "A": "<ruby>読<rt>よ</rt></ruby>んだ",
+        "B": "<ruby>読<rt>よ</rt></ruby>む",
+        "C": "<ruby>読<rt>よ</rt></ruby>み"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola kalimat 「V-たばかり」 mengekspresikan tindakan yang baru saja diselesaikan beberapa saat yang lalu."
+    }
+  ],
+
+  "dokkai": [
+    {
+      "id": "N3-DK-001",
+      "question": "<ruby>次<rt>つぎ</rt></ruby>の文章を読んで、質問に対する答えとして最も適切なものを一つ選びなさい。\n\n【文章】\n私は来月、日本へ行く予定です。初めての海外旅行なので、少し不安もありますが、それ以上に楽しみにしています。現地では日本の料理を食べたり、お寺に行ったりしたいです。\n\n【質問】筆者は来月、何をしますか。",
+      "options": {
+        "A": "<ruby>日本<rt>にほん</rt></ruby>へ<ruby>旅行<rt>りょこう</rt></ruby>に<ruby>行<rt>い</rt></ruby>く。",
+        "B": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る練習をする。",
+        "C": "<ruby>海外<rt>かいがい</rt></ruby>の友達を国に招待する。"
+      },
+      "correct_answer": "A",
+      "explanation": "Pada kalimat pertama disebutkan \"来月、日本へ行く予定です\" yang berarti penulis berencana melakukan perjalanan ke Jepang bulan depan."
+    }
+  ]
+}

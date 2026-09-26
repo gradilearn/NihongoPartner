@@ -1,0 +1,16 @@
+/*
+  page-transition.css
+  Transisi fade-in SERAGAM untuk semua halaman penuh (bukan SPA) --
+  dashboard.html, exam.html, kotoba.html, kamus.html -- supaya terasa
+  konsisten dengan transisi fade yang sudah ada di router.css untuk view SPA
+  (Beranda/Belajar/Profil/ChatAI/Obrolan di index.html).
+  Durasi & easing disamakan persis dengan router.css (160ms, ease-out).
+*/
+body.page-fade-in {
+    animation: md-page-fade-in .16s ease-out both;
+}
+
+@keyframes md-page-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

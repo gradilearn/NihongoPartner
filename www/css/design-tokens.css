@@ -1,0 +1,98 @@
+/*
+  design-tokens.css
+  Palet warna & token dasar gaya Material Design 3, diturunkan dari warna
+  brand yang SUDAH dipakai aplikasi (--primary-color: #608a2d di main.css).
+  File ini hanya mendefinisikan CSS custom properties -- tidak menimpa
+  style/class yang sudah ada di home.css/main.css/prometric.css/dll.
+*/
+
+/*
+  design-tokens.css
+  Palet warna & token dasar gaya Material Design 3.
+  Skema warna diadaptasi dari palet Slate + Indigo yang disukai user
+  (referensi: NihongoPartner native app - Color.kt).
+*/
+
+:root,
+[data-theme="light"] {
+    /* Brand */
+    --md-primary: #0F172A;
+    --md-primary-hover: #1E293B;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #E0E7FF;
+    --md-on-primary-container: #1E1B4B;
+
+    /* Secondary/aksen (Indigo) */
+    --md-secondary: #4F46E5;
+    --md-secondary-light: #6366F1;
+    --md-on-secondary: #ffffff;
+
+    /* Aksen tambahan */
+    --md-amber: #F59E0B;
+    --md-green: #10B981;
+    --md-teal: #0D9488;
+
+    /* Surface */
+    --md-background: #F8FAFC;
+    --md-surface: #ffffff;
+    --md-surface-variant: #F1F5F9;
+    --md-surface-container: #F1F5F9;       /* Tambahan untuk penyeimbang search bar */
+    --md-surface-container-high: #E2E8F0;  /* Tambahan untuk penyeimbang search bar */
+    --md-on-surface: #0F172A;
+    --md-on-surface-variant: #475569;
+    --md-outline: #E2E8F0;
+    --md-text-muted: #94A3B8;
+
+    /* Status */
+    --md-success: #10B981;
+    --md-danger: #DC2626;
+    --md-warning: #F59E0B;
+
+    /* Elevation */
+    --md-shadow-1: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.06);
+    --md-shadow-2: 0 4px 14px rgba(15,23,42,.10);
+    --md-shadow-3: 0 8px 26px rgba(15,23,42,.14);
+
+    --md-radius-sm: 12px;
+    --md-radius-md: 16px;
+    --md-radius-lg: 20px;
+    --md-radius-pill: 999px;
+
+    color-scheme: light;
+}
+
+[data-theme="dark"] {
+    --md-primary: #6366F1;
+    --md-primary-hover: #818CF8;
+    --md-on-primary: #0B0F19;
+    --md-primary-container: #2D3250;
+    --md-on-primary-container: #C7D2FE;
+
+    --md-secondary: #818CF8;
+    --md-secondary-light: #A5B4FC;
+    --md-on-secondary: #0B0F19;
+
+    --md-amber: #FBBF24;
+    --md-green: #34D399;
+    --md-teal: #2DD4BF;
+
+    --md-background: #0B0F19;
+    --md-surface: #151D2A;
+    --md-surface-variant: #1E293B;
+    --md-surface-container: #161B26;       /* Tambahan untuk penyeimbang search bar */
+    --md-surface-container-high: #1E2433;  /* Tambahan untuk penyeimbang search bar */
+    --md-on-surface: #F8FAFC;
+    --md-on-surface-variant: #94A3B8;
+    --md-outline: #2A3548;
+    --md-text-muted: #64748B;
+
+    --md-success: #34D399;
+    --md-danger: #F87171;
+    --md-warning: #FBBF24;
+
+    --md-shadow-1: 0 1px 3px rgba(0,0,0,.35);
+    --md-shadow-2: 0 4px 14px rgba(0,0,0,.40);
+    --md-shadow-3: 0 8px 26px rgba(0,0,0,.45);
+
+    color-scheme: dark;
+}

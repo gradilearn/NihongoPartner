@@ -1,0 +1,7 @@
+{
+  "editor.renderWhitespace": "all",
+  "editor.cursorBlinking": "expand",
+  "editor.lineHeight": 1.5,
+  "window.zoomLevel": 0,
+  "editor.mouseWheelZoom": true
+}

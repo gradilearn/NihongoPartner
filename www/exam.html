@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SSW CBT Exam</title>
+
+<!-- Font & Stylesheets -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/exam-mobile.css">
+<link rel="stylesheet" href="css/native-safe-area.css">
+<link rel="stylesheet" href="css/prometric.css">
+<link rel="stylesheet" href="css/page-transition.css">
+</head>
+
+<body class="prometric-body exam-page page-fade-in">
+
+<!-- HEADER ATAMA RINGKAS -->
+<header class="prometric-header">
+    <div class="header-left-info">
+        <!-- POSISI BARU: Tombol navigasi grid diletakkan di paling kiri, sebelah kiri dari timer -->
+        <button class="btn-ctrl-icon" id="btn-nav-grid" aria-label="Buka navigasi">▦</button>
+        <span id="countdown-timer">00:00</span>
+        <span class="divider">|</span>
+        <span id="progress-text">0/0</span>
+    </div>
+
+    <div class="header-right-actions">
+        <!-- Tombol Kontrol (Pause, Finish) -->
+        <button class="btn-ctrl-icon" id="btn-pause" aria-label="Jeda">⏸</button>
+        <button class="btn-ctrl-finish" id="btn-finish">Finish</button>
+    </div>
+</header>
+
+<div class="prometric-main">
+    <!-- Backdrop navigasi laci geser -->
+    <div class="nav-sheet-backdrop" id="nav-sheet-backdrop"></div>
+
+    <!-- PANEL NAVIGASI NOMOR LACI GESER -->
+    <aside class="exam-sidebar">
+        <div class="sidebar-header">
+            <h3>Question Number</h3>
+        </div>
+
+        <div class="question-grid" id="number-grid"></div>
+
+        <div class="grid-legend">
+            <div class="legend-item">
+                <span class="legend-color belum"></span> Unanswered
+            </div>
+            <div class="legend-item">
+                <span class="legend-color sudah"></span> Answered
+            </div>
+            <div class="legend-item">
+                <span class="legend-color ragu"></span> Unsure
+            </div>
+        </div>
+    </aside>
+
+    <!-- AREA KONTEN SOAL -->
+    <main class="exam-content">
+        <div class="question-container-box">
+            <div class="question-header">
+                <h2 id="question-number-title">Question No. 1</h2>
+                
+                <!-- Placeholder kategori disembunyikan agar JS tidak crash -->
+                <span id="question-category" style="display: none !important;"></span>
+            </div>
+
+            <!-- Pertanyaan -->
+            <div class="question-body" id="question-text">
+                Loading question...
+            </div>
+
+            <!-- Wadah Opsi -->
+            <div class="options-container"></div>
+        </div>
+    </main>
+</div>
+
+<!-- FOOTER NAVIGASI BEBAS TEKS -->
+<footer class="prometric-footer">
+    <button class="btn-nav btn-secondary" id="btn-prev">◀</button>
+    <button class="btn-nav btn-flag" id="btn-flag">UNSURE</button>
+    <button class="btn-nav btn-primary" id="btn-next">▶</button>
+    <button class="btn-nav btn-submit" id="btn-submit" style="display:none;">FINISH ✔</button>
+</footer>
+
+<!-- MODAL OVERLAY JEDA -->
+<div class="pause-overlay" id="pause-modal">
+    <div class="pause-card">
+        <h2>PAUSE</h2>
+        <p>
+            Mau kemana hayo? 🙄<br>
+            Jangan lupa minum air yaa...
+        </p>
+        <button class="btn-resume" id="btn-resume">
+            ▶ CONTINUE
+        </button>
+    </div>
+</div>
+
+<!-- Placeholder elemen tersembunyi agar loader JS tidak crash -->
+<span id="test-name" style="display: none !important;"></span>
+<span id="nama-peserta" style="display: none !important;"></span>
+
+<!-- SCRIPT UTAMA -->
+<script src="js/theme.js"></script>
+<script src="js/native.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/config.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/result.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var navSheet = document.querySelector(".exam-sidebar");
+    var openBtn = document.getElementById("btn-nav-grid");
+    var backdrop = document.getElementById("nav-sheet-backdrop");
+    var grid = document.getElementById("number-grid");
+
+    // MEMASTIKAN HIDE: Memaksa laci navigasi (grid) tersembunyi sepenuhnya saat halaman selesai memuat
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            if (navSheet) {
+                navSheet.classList.remove("open");
+            }
+            if (backdrop) {
+                backdrop.classList.remove("active");
+            }
+        }, 100); // Menunggu 100ms agar aman dari script inisialisasi asinkronus eksternal
+    });
+
+    if (openBtn) {
+        openBtn.addEventListener("click", function () {
+            if (navSheet) navSheet.classList.add("open");
+            if (backdrop) backdrop.classList.add("active");
+        });
+    }
+    
+    if (backdrop) {
+        backdrop.addEventListener("click", function () {
+            if (navSheet) navSheet.classList.remove("open");
+            if (backdrop) backdrop.classList.remove("active");
+        });
+    }
+
+    if (grid) {
+        grid.addEventListener("click", function (e) {
+            if (e.target.classList.contains("grid-item")) {
+                if (navSheet) navSheet.classList.remove("open");
+                if (backdrop) backdrop.classList.remove("active");
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>

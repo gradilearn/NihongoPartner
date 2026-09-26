@@ -1,0 +1,44 @@
+{
+    "category": "n3",
+
+    "title": "日本語能力試験N3模擬試験",
+
+    "displayName": "JLPT N3",
+
+    "dashboardTitle": "日本語能力試験 N3",
+
+    "examHeader": "JLPT N3 Practice Exam",
+
+    "subtitle": "JLPT N3<br>Practice Exam",
+
+    "totalQuestions": 40, 
+
+    "durationMinutes": 75,
+
+    "passScore": 60,
+
+    "questionConfig": {
+        "moji_goi": 15,
+        "bunpou": 15,
+        "dokkai": 10
+    },
+
+    "categoryLabels": {
+        "moji_goi": "Huruf & Kosakata (文字・語彙)",
+        "bunpou": "Tata Bahasa (文法)",
+        "dokkai": "Pemahaman Membaca (読解)"
+    },
+
+    "questionFile": "data/n3/questions.json",
+
+    "theme": {
+        "primary": "#0284c7",
+        "background": "backgroundn3.png"
+    },
+
+    "examInfo": {
+        "language": "Japanese",
+        "level": "N3",
+        "type": "JLPT Simulation"
+    }
+}

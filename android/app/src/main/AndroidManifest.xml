@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- =========================================================
+         PERMISSIONS
+         ========================================================= -->
+
+    <!-- Akses internet untuk Gemini / Cloudflare Worker -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Mengecek status koneksi jaringan -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- WAJIB untuk fitur Voice Note dan Live Chat -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+
+    <!-- =========================================================
+         APPLICATION
+         ========================================================= -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+
+        <!-- =====================================================
+             MAIN ACTIVITY
+             ===================================================== -->
+
+        <activity
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density">
+
+            <intent-filter>
+
+                <!-- Aplikasi utama -->
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- Icon launcher -->
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+
+        <!-- =====================================================
+             FILE PROVIDER
+             ===================================================== -->
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
+
+    </application>
+
+</manifest>

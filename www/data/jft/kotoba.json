@@ -1,0 +1,12 @@
+[
+  { "t": "<ruby>挨拶<rt>あいさつ</rt></ruby>", "i": "Salam / Menyapa", "d": "Tindakan menyapa orang lain untuk menunjukkan rasa hormat atau sopan santun (cth: Ohayou Gozaimasu)." },
+  { "t": "<ruby>住所<rt>じゅうしょ</rt></ruby>", "i": "Alamat", "d": "Keterangan lokasi tempat tinggal atau bangunan yang digunakan untuk berkirim surat." },
+  { "t": "<ruby>趣味<rt>しゅみ</rt></ruby>", "i": "Hobi", "d": "Kegiatan yang disukai dan biasa dilakukan di waktu luang untuk rekreasi." },
+  { "t": "<ruby>連絡<rt>れんらく</rt></ruby>", "i": "Hubungi / Kontak", "d": "Tindakan berkirim pesan atau mengabari situasi terkini kepada rekan kerja atau keluarga." },
+  { "t": "<ruby>約束<rt>やくそく</rt></ruby>", "i": "Janji", "d": "Persetujuan verbal atau tertulis untuk melakukan atau tidak melakukan sesuatu bersama orang lain." },
+  { "t": "<ruby>質問<rt>しつもん</rt></ruby>", "i": "Pertanyaan", "d": "Ungkapan kata-kata untuk menanyakan sesuatu karena ingin mengetahui kejelasannya." },
+  { "t": "<ruby>案内<rt>あんない</rt></ruby>", "i": "Pemandu / Informasi", "d": "Tindakan memandu jalan, mengarahkan lokasi, atau memberikan penjelasan informasi dasar." },
+  { "t": "<ruby>注文<rt>ちゅうもん</rt></ruby>", "i": "Pesanan", "d": "Permintaan untuk menyediakan makanan, minuman, atau jasa sesuai keinginan pelanggan." },
+  { "t": "<ruby>片付け<rt>かたづけ</rt></ruby>", "i": "Merapikan / Beres-beres", "d": "Tindakan menyusun barang-barang kembali ke tempat semula agar ruangan menjadi bersih." },
+  { "t": "<ruby>相談<rt>そうだん</rt></ruby>", "i": "Konsultasi / Diskusi", "d": "Proses membicarakan kesulitan dengan atasan atau rekan kerja untuk mencari titik keluar." }
+]

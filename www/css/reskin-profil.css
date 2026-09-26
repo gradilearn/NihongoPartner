@@ -1,0 +1,423 @@
+
+
+/* ================= HEADER / AVATAR ================= */
+.profil-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px 26px;
+    margin-bottom: 4px;
+}
+
+/* Radial glow lembut di belakang avatar, meniru kesan "hero" pada referensi */
+.profil-header::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, var(--md-primary-container) 0%, transparent 70%);
+    opacity: .55;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.profil-avatar-wrap {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 16px;
+    z-index: 1;
+}
+
+.profil-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--md-surface);
+    box-shadow: 0 0 0 3px var(--md-primary), var(--md-shadow-2);
+    transition: transform .15s ease;
+}
+
+.profil-avatar:active { transform: scale(.96); }
+
+.profil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profil-avatar-badge {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    padding: 3px 10px;
+    border-radius: var(--md-radius-pill);
+    box-shadow: var(--md-shadow-1);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.profil-avatar-badge svg { width: 10px; height: 10px; }
+
+.profil-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--md-on-surface);
+    margin-bottom: 4px;
+    z-index: 1;
+    position: relative;
+}
+
+.profil-motto {
+    font-size: 12.5px;
+    font-style: italic;
+    color: var(--md-on-surface-variant);
+    max-width: 260px;
+    margin-bottom: 16px;
+    z-index: 1;
+    position: relative;
+}
+
+.profil-edit-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+    border: none;
+    padding: 9px 20px;
+    border-radius: var(--md-radius-pill);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--md-shadow-1);
+    transition: transform .12s ease;
+}
+
+.profil-edit-btn svg { width: 13px; height: 13px; }
+.profil-edit-btn:active { transform: scale(.95); }
+
+/* ================= FORM EDIT ================= */
+.profil-edit-form {
+    width: 100%;
+    max-width: 280px;
+    text-align: left;
+    margin: 4px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.profil-field { margin-bottom: 12px; }
+
+.profil-field label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--md-on-surface-variant);
+    margin-bottom: 4px;
+}
+
+.profil-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--md-outline);
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    font-size: 13.5px;
+}
+
+.profil-input:focus {
+    outline: none;
+    border-color: var(--md-primary);
+}
+
+.profil-form-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.profil-btn-save,
+.profil-btn-cancel {
+    padding: 8px 18px;
+    border-radius: var(--md-radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.profil-btn-save {
+    background: var(--md-primary);
+    color: var(--md-on-primary);
+}
+
+.profil-btn-cancel {
+    background: transparent;
+    border: 1px solid var(--md-outline);
+    color: var(--md-on-surface-variant);
+}
+
+/* ================= SECTION / CARD ================= */
+.profil-section-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    margin: 22px 6px 10px;
+    color: var(--md-on-surface);
+}
+
+.profil-card {
+    background: var(--md-surface);
+    border-radius: var(--md-radius-lg);
+    box-shadow: var(--md-shadow-1);
+    padding: 4px 14px;
+}
+
+.profil-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 2px;
+}
+
+.profil-row + .profil-row {
+    border-top: 1px solid var(--md-outline);
+}
+
+.profil-row-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--md-on-surface);
+}
+
+/* ================= CHIPS / BADGES ================= */
+.profil-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: var(--md-radius-pill);
+    white-space: nowrap;
+}
+
+.profil-chip--muted {
+    background: var(--md-on-surface);
+    color: var(--md-surface);
+    opacity: .88;
+}
+
+.profil-chip--accent {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+
+.profil-chip--fire {
+    background: rgba(245, 158, 11, .16);
+    color: var(--md-amber);
+}
+
+/* ================= TOGGLE (tema) ================= */
+.profil-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: var(--md-radius-pill);
+    background: var(--md-surface-variant);
+    border: none;
+    cursor: pointer;
+    transition: background-color .2s ease;
+    flex-shrink: 0;
+}
+
+.profil-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--md-surface);
+    box-shadow: var(--md-shadow-1);
+    transition: transform .2s ease;
+}
+
+.profil-switch.is-on { background: var(--md-primary); }
+.profil-switch.is-on::after { transform: translateX(20px); }
+
+/* =========================================================
+   RESPONSIVE WIDTH — AMAN UNTUK SEMUA UKURAN HP
+   ========================================================= */
+
+/* Semua elemen utama profil tidak boleh menempel ke layar */
+.profil-header,
+.profil-section-title,
+.profil-card,
+.profil-edit-form {
+    width: calc(100% - 24px);
+    max-width: 380px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header */
+.profil-header {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Judul section */
+.profil-section-title {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Card */
+.profil-card {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+/* Form edit */
+.profil-edit-form {
+    max-width: 340px;
+}
+
+/* Pastikan isi card tidak menyebabkan horizontal overflow */
+.profil-row {
+    min-width: 0;
+}
+
+.profil-row-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Chip/badge tidak keluar layar */
+.profil-chip {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   HP KECIL — 320px sampai 359px
+   ========================================================= */
+
+@media (max-width: 359px) {
+
+    .profil-header,
+    .profil-section-title,
+    .profil-card,
+    .profil-edit-form {
+        width: calc(100% - 20px);
+    }
+
+    .profil-header {
+        padding-top: 24px;
+        padding-bottom: 22px;
+    }
+
+    .profil-avatar-wrap {
+        width: 82px;
+        height: 82px;
+    }
+
+    .profil-name {
+        font-size: 18px;
+    }
+
+    .profil-section-title {
+        font-size: 13px;
+        margin-top: 18px;
+    }
+
+    .profil-row {
+        padding: 12px 2px;
+        gap: 8px;
+    }
+
+    .profil-row-label {
+        font-size: 12.5px;
+    }
+
+    .profil-chip {
+        font-size: 9.5px;
+        padding: 4px 9px;
+    }
+
+    .profil-switch {
+        width: 44px;
+        height: 25px;
+    }
+
+    .profil-switch::after {
+        width: 19px;
+        height: 19px;
+    }
+
+    .profil-switch.is-on::after {
+        transform: translateX(19px);
+    }
+}
+
+
+/* =========================================================
+   HP NORMAL — 360px sampai 430px
+   ========================================================= */
+
+@media (min-width: 360px) and (max-width: 430px) {
+
+    .profil-header,
+    .profil-section-title,
+    .profil-card {
+        width: calc(100% - 28px);
+    }
+
+}
+
+
+/* =========================================================
+   HP BESAR / PHABLET
+   ========================================================= */
+
+@media (min-width: 431px) {
+
+    .profil-header,
+    .profil-section-title,
+    .profil-card {
+        max-width: 380px;
+    }
+
+}

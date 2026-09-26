@@ -1,0 +1,118 @@
+<!-- START OF FILE kamus.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kamus</title>
+
+<link rel="icon" type="image/png" href="iconweb.png">
+
+<link rel="stylesheet" href="css/topbar.css">
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/kamus.css">
+<link rel="stylesheet" href="css/bottom-nav.css">
+<link rel="stylesheet" href="css/native-safe-area.css">
+<link rel="stylesheet" href="css/page-transition.css">
+</head>
+
+<body class="page-fade-in">
+
+  <!-- TOPBAR UTAMA -->
+  <header class="app-topbar" style="display: flex; justify-content: space-between; align-items: center; padding-right: 16px;">
+    <div class="topbar-left">
+      <a href="index.html#home" class="btn-topbar-back" aria-label="Kembali ke Beranda">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-kamus-line" style="width:24px; height:24px;">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <h1 class="topbar-title">Kamus</h1>
+    </div>
+    <!-- FITUR: Tombol ikon Daftar Favorit -->
+    <div class="topbar-right">
+      <button id="btnOpenFavorites" aria-label="Lihat Kotoba Favorit" style="background: none; border: none; color: var(--md-on-surface, #fff); cursor: pointer; padding: 8px; display: flex; align-items: center; justify-content: center;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="kamus-page">
+
+    <!-- ================= HALAMAN DETAIL KATA ================= -->
+    <div id="kamusDetailScreen">
+
+      <div class="kamus-detail-header">
+        <h1 id="kamusDetailWord" style="display: inline-block; vertical-align: middle;">Detail Kata</h1>
+        <span class="kamus-jlpt-badge" id="kamusDetailJlpt" style="display: none; vertical-align: middle; margin-left: 10px; margin-top: 0;"></span>
+
+        <div class="kamus-detail-actions">
+          <button class="btn-icon" id="kamusFavBtn" aria-label="Tandai favorit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail Body (Linear Layout) -->
+      <div class="kamus-detail-body" style="margin-top: 20px;">
+
+        <!-- 1. KANJI -->
+        <div class="kamus-section" id="kamusKanjiSection">
+          <div class="kamus-section-label">Kanji</div>
+          <div class="kamus-kanji-text" id="kamusDetailKanjiText" style="font-size: 32px; font-weight: 700; color: var(--md-on-surface, #fff);">-</div>
+        </div>
+
+        <!-- 2. READING -->
+        <div class="kamus-section">
+          <div class="kamus-section-label">Reading</div>
+          <div class="kamus-reading-text" id="kamusDetailReading">-</div>
+          <div class="kamus-romaji-text" id="kamusDetailRomaji"></div>
+        </div>
+
+        <!-- 3. MEANING -->
+        <div class="kamus-section">
+          <div class="kamus-section-label">Meaning</div>
+          <div class="kamus-meaning-list" id="kamusDetailMeanings"></div>
+        </div>
+
+        <!-- 4. DEFINITION -->
+        <div class="kamus-section" id="kamusDefinitionSection">
+          <div class="kamus-section-label">Definition</div>
+          <div class="kamus-definition-text" id="kamusDetailDefinition" style="font-size: 15px; line-height: 1.6; color: var(--md-on-surface-variant, #cbd5e1);">-</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL DAFTAR FAVORIT -->
+  <div id="favModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: flex-end; backdrop-filter: blur(4px);">
+    <div style="background: var(--md-surface, #1e293b); width: 100%; max-width: 600px; border-top-left-radius: 16px; border-top-right-radius: 16px; padding: 20px; box-sizing: border-box; max-height: 80%; display: flex; flex-direction: column; animation: slideUp 0.3s ease-out;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--md-outline-variant, #334155); padding-bottom: 12px;">
+        <h2 style="font-size: 18px; margin: 0; color: var(--md-on-surface, #fff); font-weight: 600;">Kotoba Terfavorit</h2>
+        <button id="btnCloseFavModal" style="background: none; border: none; color: var(--md-on-surface-variant, #cbd5e1); cursor: pointer; font-size: 24px; padding: 4px; display: flex; align-items: center; justify-content: center; line-height: 1;">&times;</button>
+      </div>
+      <div id="favModalList" style="overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Daftar favorit di-render dinamis di sini -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/native.js"></script>
+
+  <!-- Loader Dinamis JSON & Normalizer Data Kosakata -->
+  <script src="js/kamus-data-loader.js"></script>
+
+  <!-- Logika halaman detail kata -->
+  <script src="js/kamus.js"></script>
+
+</body>
+</html>

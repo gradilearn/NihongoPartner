@@ -1,0 +1,88 @@
+/*
+  reskin-exam.css
+  Lapisan override MODE GELAP untuk exam.html & result.html (prometric.css).
+  Mode terang tidak berubah sama sekali. Struktur/ID elemen tidak disentuh,
+  jadi exam.js tetap berjalan normal.
+*/
+
+[data-theme="dark"] body.prometric-body {
+    background-color: var(--md-background);
+}
+
+[data-theme="dark"] .exam-sidebar {
+    background-color: var(--md-surface);
+    border-right-color: var(--md-outline);
+}
+
+[data-theme="dark"] .sidebar-header {
+    background: var(--md-surface-variant);
+    border-bottom-color: var(--md-outline);
+}
+
+[data-theme="dark"] .sidebar-header h3 { color: var(--md-on-surface); }
+[data-theme="dark"] .sidebar-header p { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] .grid-item {
+    background: var(--md-surface);
+    border-color: var(--md-outline);
+    color: var(--md-on-surface-variant);
+}
+
+[data-theme="dark"] .grid-item:hover {
+    background: var(--md-surface-variant);
+}
+
+[data-theme="dark"] .grid-legend {
+    background: var(--md-surface-variant);
+    border-top-color: var(--md-outline);
+}
+
+[data-theme="dark"] .legend-item { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] .exam-content {
+    background-color: var(--md-background);
+}
+
+[data-theme="dark"] .question-header {
+    border-bottom-color: var(--md-outline);
+}
+
+[data-theme="dark"] .question-header h2,
+[data-theme="dark"] .question-body {
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .option-row {
+    background-color: var(--md-surface);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .option-row:hover {
+    background-color: var(--md-surface-variant);
+}
+
+[data-theme="dark"] .option-badge {
+    background-color: var(--md-surface-variant);
+    border-color: var(--md-outline);
+    color: var(--md-on-surface-variant);
+}
+
+[data-theme="dark"] .option-text { color: var(--md-on-surface); }
+
+[data-theme="dark"] .prometric-footer {
+    background-color: var(--md-surface);
+    border-top-color: var(--md-outline);
+}
+
+[data-theme="dark"] .btn-secondary {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface-variant);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .pause-card {
+    background-color: var(--md-surface);
+}
+
+[data-theme="dark"] .pause-card h2 { color: var(--md-on-surface); }
+[data-theme="dark"] .pause-card p  { color: var(--md-on-surface-variant); }

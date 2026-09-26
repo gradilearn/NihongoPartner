@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>Belajar Kotoba</title>
+
+  <link rel="icon" type="image/png" href="iconweb.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/kotoba.css">
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/reskin-dashboard.css">
+  <link rel="stylesheet" href="css/reskin-kotoba.css">
+  <link rel="stylesheet" href="css/bottom-nav.css">
+  <link rel="stylesheet" href="css/native-safe-area.css">
+  <link rel="stylesheet" href="css/page-transition.css">
+
+  <style>
+    /* Mengatur latar belakang halaman agar bersih */
+    html {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Menggunakan spesifisitas tinggi dengan menargetkan body berdasarkan kelas bawaannya */
+    html body.page-fade-in {
+        margin: 0;
+        /* Kompensasi jarak atas diselaraskan agar seimbang (56px Topbar + 16px Jarak Konten) */
+        padding-top: calc(56px + env(safe-area-inset-top, 0px) + 16px);
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 20px);
+    }
+
+    /* Warna dasar gelap khusus tema gelap */
+    html[data-theme="dark"],
+    html[data-theme="dark"] body.page-fade-in {
+        background-color: #0b0e14;
+        background-image: none;
+    }
+
+    /* Memastikan topbar tidak mendorong konten ke bawah dengan margin */
+    html body.page-fade-in .app-topbar {
+        margin-bottom: 0;
+    }
+
+    /* Reset penataan kontainer menggunakan ID selector agar mengabaikan CSS luar tanpa !important */
+    html body #kotobaScreen.container,
+    html body #kotobaScreen {
+        background: none;
+        background-image: none;
+        border: none;
+        box-shadow: none;
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+        margin-top: 30px;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 480px;
+    }
+
+    /* Utility class untuk menyembunyikan view (tetap menggunakan !important karena sifatnya state-enforcing) */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Penyelarasan header agar seragam dengan kotak (.dash-header) pada halaman Tes */
+    html body #kotobaScreen .kotoba-header {
+  display: none !important; /* Disembunyikan agar tidak dobel */
+}
+    
+    html[data-theme="dark"] body #kotobaScreen .kotoba-header {
+      background: #161b26;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    html body #kotobaScreen .kotoba-header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: none;
+      color: var(--md-on-surface, #0F172A);
+      line-height: 1.4;
+    }
+    
+    html[data-theme="dark"] body #kotobaScreen .kotoba-header h1 {
+      color: #ffffff;
+    }
+
+    /* ========================================================
+       GAYA TOMBOL ACAK DI BAGIAN BAWAH KARTU HAFALAN
+       ======================================================== */
+    .acak-container {
+        margin-top: 14px;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .btn-acak-bawah {
+        background: rgba(96, 138, 45, 0.12);
+        color: var(--md-primary, #8fce55);
+        border: 1px solid rgba(143, 206, 85, 0.15);
+        padding: 8px 16px;
+        border-radius: var(--md-radius-pill, 999px);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.18s ease, transform 0.1s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-acak-bawah:hover {
+        background: rgba(96, 138, 45, 0.22);
+    }
+
+    .btn-acak-bawah:active {
+        transform: scale(0.95);
+    }
+
+  </style>
+</head>
+
+<body class="page-fade-in">
+  
+  <!-- TOPBAR UTAMA -->
+  <header class="app-topbar">
+    <div class="topbar-left" id="topbar-left-content">
+      <a href="index.html#home" class="btn-topbar-back" aria-label="Kembali ke Beranda">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon-kamus-line" style="width:24px; height:24px;">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <div class="topbar-search-box" id="topbarSearchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="topbarSearchInput" placeholder="Cari kata di Kamus..." autocomplete="off" inputmode="search">
+      </div>
+      <div class="topbar-search-dropdown" id="topbarSearchDropdown"></div>
+    </div>
+    <div class="topbar-right">
+      <!-- Tombol ChatAI (menggantikan Kamus + Profil/Gerigi) -->
+      <a href="chatai.html" class="btn-topbar" aria-label="ChatAI" title="ChatAI">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon-kamus-line" style="width:28px; height:28px;">
+            <path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2"/><path d="M9 13v2M15 13v2"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+
+  <!-- ================= TAMPILAN UTAMA: BELAJAR KOTOBA ================= -->
+  <div id="kotobaScreen" class="container hidden">
+
+    <!-- HEADER KATEGORI (SEKARANG BERBENTUK KOTAK SEPERTI TES DASHBOARD) -->
+    <header class="kotoba-header">
+      <h1 id="kotobaTitle">Belajar Kotoba</h1>
+    </header>
+
+    <!-- MENU UTAMA KOTOBA -->
+    <div class="menu">
+      <button onclick="showHafalan()">HAFALAN</button>
+      <button onclick="startLatihan(true)">LATIHAN</button>
+      <button onclick="showKotobaList()">LIST</button>
+    </div>
+
+    <!-- HAFALAN (Flashcard) -->
+    <div id="hafalanBox" class="card" onclick="flashAction()">
+      <div class="kotoba" id="kotobaText"></div>
+      <div class="arti" id="artiText"></div>
+      <div class="penjelasan" id="penjelasanText"></div>
+    </div> <!-- Batas akhir box hafalan -->
+      
+    <!-- Tombol Acak dipindahkan ke luar/bawah box -->
+    <div class="acak-container">
+      <button class="btn-acak-bawah" onclick="acakData();" aria-label="Acak Kosakata">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        Acak Kata
+      </button>
+    </div>
+
+    <!-- LATIHAN -->
+    <div id="latihanBox" class="card hidden">
+      <div class="info">
+        <b>Sesi:</b> <span id="sessionText">1</span>/5
+        |
+        <b>Soal:</b> <span id="questionNumber">1</span>/20
+      </div>
+      <div class="question" id="questionText"></div>
+      <div id="optionsBox"></div>
+    </div>
+    
+    <!-- LIST VIEW -->
+    <div id="kotobaListBox" class="hidden">
+      <div class="search-box" style="margin-bottom: 20px;">
+        <input type="text" id="searchInput" placeholder="Cari kata atau arti..." onkeyup="filterKotoba()" 
+               style="width: 100%; padding: 12px; border-radius: 15px; border: none; box-sizing: border-box;">
+      </div>
+      <div id="listContainer" style="max-height: 500px; overflow-y: auto; display: grid; gap: 10px;">
+      </div>
+    </div>
+ 
+    <!-- HASIL LATIHAN -->
+    <div id="resultBox" class="card hidden">
+      <h2>Hasil Sesi</h2>
+      <p>Nilai: <span id="nilaiText"></span></p>
+      <p>Benar: <span id="benarText"></span></p>
+      <p>Salah: <span id="salahText"></span></p>
+      <button onclick="nextSession()">Lanjut</button>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/native.js"></script>
+  <script src="js/config.js"></script>
+
+  <!-- Database Kamus + Search box topbar (sama seperti di index.html) -->
+  <script src="js/kamus-data-loader.js"></script>
+  <script src="js/home-search.js"></script>
+
+  <script src="js/kotoba.js"></script>
+  <script src="js/bottom-nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Ambil kategori yang dipilih secara global dari halaman depan
+        const activeCategory = localStorage.getItem("kotobaCategory") || localStorage.getItem("activeCategory");
+
+        if (!activeCategory) {
+            // Jika belum memilih kategori, kembalikan ke halaman depan untuk memilih
+            window.location.href = "index.html#home";
+            return;
+        }
+
+        // Sinkronkan judul bidang di menu Hafalan
+        const titles = {
+            'pm': 'Food & Beverage',
+            'kaigo': 'Care Worker',
+            'n3': 'JLPT N3',
+            'n4': 'JLPT N4',
+            'jft': 'JFT-Basic'
+        };
+        
+        const titleEl = document.getElementById("kotobaTitle");
+        if (titleEl) {
+            titleEl.textContent = titles[activeCategory] || "Belajar Kotoba";
+        }
+
+        // Langsung tampilkan dashboard Hafalan
+        const kotobaScreen = document.getElementById("kotobaScreen");
+        if (kotobaScreen) {
+            kotobaScreen.classList.remove("hidden");
+        }
+
+        // Jalankan inisialisasi modul dari kotoba.js
+        if (typeof initKotoba === "function") {
+            initKotoba();
+        }
+    });
+  </script>
+
+</body>
+</html>

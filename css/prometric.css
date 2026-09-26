@@ -1,0 +1,684 @@
+/* css/prometric.css */
+
+/*
+  prometric.css
+  Berisi style global, subheader, dan footer untuk halaman hasil (result.html),
+  serta seluruh layout ruang ujian modern yang dipindahkan dari exam.html.
+  Menggunakan namespace .exam-page untuk mengisolasi style halaman ujian
+  agar tidak berbenturan dengan halaman hasil.
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+:root {
+    --bg-header:         var(--md-primary, #1e293b);
+    --border-color:      var(--md-outline, #cbd5e1);
+    --accent-green:      var(--md-primary, #608a2d);
+    --success-green:     var(--md-success, #608a2d);
+    --warning-yellow:    var(--md-warning, #f59e0b);
+    --danger-red:        var(--md-danger, #ef4444);
+}
+
+body.prometric-body {
+    min-height: 100vh;
+    background-color: var(--md-background, #f1f5f9);
+    color: var(--md-on-surface, #1e293b);
+}
+
+/* ===== HEADER UTAMA (Digunakan di result.html) ===== */
+.prometric-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--md-primary, #1e293b), var(--md-primary-hover, #2d3f55));
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    box-shadow: var(--md-shadow-2);
+}
+
+.exam-title .title-main {
+    font-weight: 700;
+    font-size: .95em;
+    display: block;
+}
+
+.exam-title .title-sub {
+    font-size: .8rem;
+    color: rgba(255,255,255,.65);
+    margin-top: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.progress-info {
+    font-size: .78rem;
+    background-color: rgba(255,255,255,0.1);
+    padding: 5px 10px;
+    border-radius: var(--md-radius-pill, 999px);
+    color: rgba(255,255,255,.85);
+}
+
+.timer-box {
+    background-color: #ffffff;
+    color: var(--md-primary, #0f172a);
+    padding: 5px 12px;
+    border-radius: var(--md-radius-pill, 999px);
+    font-weight: 700;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.timer-clock { color: var(--danger-red); }
+
+/* ===== SUBHEADER (Digunakan di result.html) ===== */
+.prometric-subheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    background: var(--md-surface-variant, #eef2ff);
+    color: var(--md-on-surface-variant, #334155);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.subheader-left,
+.subheader-right { color: inherit; }
+
+/* ===== TOMBOL KONTROL HEADER (Digunakan di result.html) ===== */
+.btn-ctrl {
+    padding: 7px 14px;
+    font-size: .82rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--md-radius-pill, 999px);
+    cursor: pointer;
+    transition: background-color .18s ease, transform .18s ease;
+}
+
+.btn-pause {
+    background-color: rgba(255,255,255,0.92);
+    color: var(--md-primary, #1e293b);
+}
+.btn-pause:hover  { background-color: #ffffff; transform: translateY(-1px); }
+
+.btn-finish {
+    background: linear-gradient(135deg, var(--md-warning, #f4d06a), #F4D994);
+    color: #78450a;
+    padding: 8px 20px;
+    font-weight: 700;
+}
+.btn-finish:hover  { transform: translateY(-1px); }
+.btn-finish:active { transform: scale(0.97); }
+
+/* ===== FURIGANA (RUBY) ===== */
+ruby { ruby-align: space-around; display: ruby; }
+rt   { font-size: 0.65em; letter-spacing: 0.05em; white-space: nowrap; margin-bottom: 2px; }
+
+.soal-container,
+.pilihan-container { line-height: 2.2; }
+
+
+/* =====================================================================
+   RUANG UJIAN MODERN (Khusus halaman exam.html dengan namespace .exam-page)
+   ===================================================================== */
+
+.exam-page {
+    --primary-color: #0f4c81;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-bg: #f9fafb;
+    --dark-text: #1f2937;
+    --border-color: #e5e7eb;
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+body.prometric-body.exam-page {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f3f4f6;
+    color: var(--dark-text);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Header Atas yang Ringkas */
+.exam-page .prometric-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 52px;
+    box-sizing: border-box;
+    position: static;
+    box-shadow: none;
+    background-image: none;
+}
+
+.exam-page .header-left-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.exam-page .header-left-info #countdown-timer {
+    color: #ef4444;
+}
+
+.exam-page .header-left-info .divider {
+    color: #d1d5db;
+    font-weight: 400;
+}
+
+.exam-page .header-left-info #progress-text {
+    color: #4b5563;
+}
+
+.exam-page .header-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tombol Kontrol Atas (Modern & Flat) */
+    .exam-page .btn-ctrl-icon {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        cursor: pointer;
+        outline: none;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .exam-page .btn-ctrl-icon:hover {
+        background-color: #e2e8f0;
+        border-color: #94a3b8;
+        color: #0f172a;
+    }
+
+    .exam-page .btn-ctrl-icon:active {
+        background-color: #cbd5e1;
+        transform: scale(0.94);
+    }
+
+    /* Tombol Finish - Modern Crimson Red */
+    .exam-page .btn-ctrl-finish {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: #ef4444; /* Ganti ke #f59e0b jika ingin warna kuning */
+        border: 1px solid #dc2626;   /* Ganti ke #d97706 jika ingin warna kuning */
+        color: #ffffff;
+        padding: 0 16px;
+        height: 38px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        outline: none;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: 0 1px 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .exam-page .btn-ctrl-finish:hover {
+        background-color: #dc2626; /* Ganti ke #d97706 jika ingin warna kuning */
+        border-color: #b91c1c;     /* Ganti ke #b45309 jika ingin warna kuning */
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.3);
+    }
+
+    .exam-page .btn-ctrl-finish:active {
+        background-color: #b91c1c; /* Ganti ke #b45309 jika ingin warna kuning */
+        transform: scale(0.94);
+    }
+
+/* Layout Utama */
+.exam-page .prometric-main {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Panel Laci Navigasi Geser (Slide-out Drawer) */
+ 
+/* =====================================================================
+       LOGIKA DRAWER (LACI GESER) - DIPAKSA OFF-SCREEN DEFAULT
+       ===================================================================== */
+
+    /* Panel Laci Navigasi Geser (Slide-out Drawer) */
+    .exam-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: -280px !important; /* Dipaksa keluar layar ke kanan secara mutlak */
+        bottom: 0 !important;
+        width: 280px !important;
+        height: 100vh !important;
+        background-color: #ffffff !important;
+        border-left: 1px solid var(--border-color) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 15px !important;
+        box-sizing: border-box !important;
+        z-index: 1000 !important; /* Berada di atas semua elemen konten utama */
+        transition: right 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1) !important;
+        
+        /* Reset jika ada koordinat kiri atau transform dari stylesheet lain */
+        left: auto !important;
+        transform: none !important;
+    }
+
+    /* Saat tombol navigasi grid diklik, laci baru akan meluncur ke dalam layar */
+    .exam-sidebar.open {
+        right: 0 !important; 
+    }
+
+    /* Backdrop Laci Geser */
+    .nav-sheet-backdrop {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background-color: rgba(0,0,0,0.5) !important;
+        z-index: 999 !important; /* Berada tepat di bawah laci geser */
+        display: none !important;
+    }
+
+    .nav-sheet-backdrop.active {
+        display: block !important;
+    }
+
+.exam-page .sidebar-header h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.exam-page .question-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-bottom: 15px;
+}
+
+.exam-page .grid-item {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.exam-page .grid-item:hover, .exam-page .grid-item:active {
+    border-color: var(--primary-color);
+    background-color: #f0f7ff;
+}
+
+.exam-page .grid-item.sudah {
+    background-color: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.exam-page .grid-item.ragu {
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.exam-page .grid-item.aktif {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+    border-color: var(--primary-color) !important;
+}
+
+.exam-page .grid-legend {
+    margin-top: auto;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: transparent;
+}
+
+.exam-page .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.exam-page .legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+}
+
+.exam-page .legend-color.belum {
+    background-color: #ffffff;
+}
+
+.exam-page .legend-color.sudah {
+    background-color: #d1fae5;
+    border-color: #10b981;
+}
+
+.exam-page .legend-color.ragu {
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+}
+
+/* Konten Soal */
+.exam-page .exam-content {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    background-color: transparent;
+}
+
+.exam-page .question-container-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    box-shadow: var(--card-shadow);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+}
+
+.exam-page .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.exam-page .question-header h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.exam-page .question-body {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #374151;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.exam-page .options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exam-page .option-row {
+    display: flex;
+    align-items: center;
+    background-color: #f9fafb;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    min-height: 46px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: background-color 0.1s, border-color 0.1s;
+    font-family: inherit;
+    font-size: 14px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.exam-page .option-row:active {
+    background-color: #f3f4f6;
+}
+
+.exam-page .option-row.selected {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.exam-page .option-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    line-height: normal;
+}
+
+.exam-page .option-row.selected .option-badge {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.exam-page .option-text {
+    color: #1f2937;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Footer Navigasi Bawah */
+.exam-page .prometric-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 54px;
+    box-sizing: border-box;
+    position: static;
+    box-shadow: none;
+}
+
+.exam-page .btn-nav {
+    height: 38px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.1s;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+}
+
+.exam-page .btn-nav:active {
+    opacity: 0.8;
+}
+
+.exam-page #btn-prev, .exam-page #btn-next {
+    width: 48px;
+    font-size: 16px;
+}
+
+.exam-page .btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.exam-page #btn-flag {
+    flex: 1;
+    margin: 0 10px;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    background-image: none;
+}
+
+.exam-page #btn-flag.flagged {
+    background-color: #f59e0b;
+    color: white;
+    border-color: #d97706;
+    background-image: none;
+}
+
+.exam-page #btn-submit {
+    width: 100px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+}
+
+/* Pause Overlay Modal */
+.exam-page .pause-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: none;
+}
+
+.exam-page .pause-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.exam-page .pause-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    max-width: 320px;
+    width: 85%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.exam-page .pause-card h2 {
+    margin-top: 0;
+    color: #1f2937;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.exam-page .pause-card p {
+    color: #4b5563;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.exam-page .btn-resume {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Backdrop Laci Geser */
+.exam-page .nav-sheet-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 99;
+    display: none;
+}
+
+.exam-page .nav-sheet-backdrop.active {
+    display: block;
+}

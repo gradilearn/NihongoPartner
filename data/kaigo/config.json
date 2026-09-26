@@ -1,0 +1,48 @@
+{
+    "category": "Care Worker",
+
+    "title": "介護技能評価試験",
+
+    "displayName": "Care Worker",
+
+    "dashboardTitle": "介護技能評価試験",
+
+    "examHeader": "Care Worker",
+
+    "subtitle": "Care Worker",
+
+    "totalQuestions": 45,
+
+    "durationMinutes": 60,
+
+    "passScore": 70,
+
+    "questionConfig": {
+        "dasar_perawatan_lansia": 7,
+        "mekanisme_mental_dan_tubuh": 10,
+        "keterampilan_komunikasi": 6,
+        "keterampilan_dukungan_kehidupan": 17,
+        "soal_bergambar": 5
+    },
+
+    "categoryLabels": {
+        "dasar_perawatan_lansia": "Dasar Perawatan Lansia",
+        "mekanisme_mental_dan_tubuh": "Mekanisme Mental & Tubuh",
+        "keterampilan_komunikasi": "Keterampilan Komunikasi",
+        "keterampilan_dukungan_kehidupan": "Keterampilan Dukungan Kehidupan",
+        "soal_ilustrasi": "Soal Ilustrasi"
+    },
+
+    "questionFile": "data/kaigo/questions.json",
+
+    "theme": {
+        "primary": "#1e293b",
+        "background": "backgroundkaigo.png"
+    },
+
+    "examInfo": {
+        "language": "Japanese",
+        "level": "SSW",
+        "type": "CBT Simulation"
+    }
+}

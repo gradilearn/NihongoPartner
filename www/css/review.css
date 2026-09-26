@@ -1,0 +1,339 @@
+/* css/review.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/*
+  review.css
+  Halaman hasil ujian (result.html). Sebelumnya default-nya adalah layout
+  2 kolom gaya desktop (height:100vh; overflow:hidden) yang baru berubah
+  jadi 1 kolom lewat media query -- artinya di HP (mayoritas pengguna)
+  konten dipaksa masuk ke ruang yang salah dulu baru "diperbaiki".
+  Sekarang mobile-first: default-nya sudah 1 kolom & bisa discroll wajar,
+  2 kolom sticky hanya jadi peningkatan di layar lebar.
+*/
+
+:root {
+    --success-color: var(--md-success, #28a745);
+    --danger-color:  var(--md-danger, #dc3545);
+    --text-color:    var(--md-on-surface, #333333);
+}
+
+* { box-sizing: border-box; }
+
+/* ===== BODY ===== */
+.review-body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--md-background, #0b0e14);
+}
+
+/* ===== HEADER / TOPBAR (DIUBAH & DIRAPIKAN) ===== */
+.review-header, .prometric-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 16px;
+    background:#0f131a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px); /* Efek blur kaca modern */
+    -webkit-backdrop-filter: blur(8px);
+    gap: 12px;
+}
+
+.exam-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.exam-title .title-main {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #f8fafc; /* Warna teks utama lebih terang dan bersih */
+    display: block;
+}
+
+.exam-title .title-sub {
+    font-size: .8rem;
+    color: #94a3b8; /* Warna teks sub yang lebih lembut */
+    margin-top: 1px;
+    display: block;
+}
+
+.header-right { 
+    display: flex; 
+    gap: 10px; 
+    align-items: center;
+    flex-shrink: 0; 
+}
+
+.btn-ctrl {
+    padding: 8px 16px;
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .18s ease, transform 0.1s ease;
+}
+
+.btn-ctrl:active {
+    transform: scale(0.96); /* Efek klik kecil */
+}
+
+.btn-pause { 
+    background: rgba(255, 255, 255, 0.08); 
+    color: #f1f5f9; 
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.btn-pause:hover { 
+    background: rgba(255, 255, 255, 0.16); 
+}
+
+.btn-exit { 
+    background: #ef4444; 
+    color: #ffffff;
+}
+.btn-exit:hover { 
+    background: #dc2626; 
+}
+
+/* ===== MAIN — 1 kolom di HP, 2 kolom di layar lebar ===== */
+.review-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+/* ===== PAPAN SKOR ===== */
+.score-summary-card {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: var(--md-surface, rgba(255,255,255,0.06));
+    border-radius: var(--md-radius-md, 16px);
+    border: 1px solid var(--md-outline, rgba(255,255,255,0.12));
+    box-shadow: var(--md-shadow-1);
+    padding: 16px;
+}
+
+.score-badge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.score-circle {
+    width: 94px;
+    height: 64px;
+    border-radius: 25%;
+    background: linear-gradient(135deg, var(--md-primary, #1e293b), var(--md-primary-hover, #0f172a));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--md-shadow-2);
+}
+.score-circle span  { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.score-circle small { font-size: .55rem; color: rgba(255,255,255,.7); margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+
+.status-badge {
+    padding: 4px 14px;
+    font-size: .7rem;
+    font-weight: 700;
+    border-radius: var(--md-radius-sm, 8px);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+.status-badge.pass { background: rgba(16,185,129,.16); color: var(--md-success, #10b981); }
+.status-badge.fail { background: rgba(239,68,68,.16); color: var(--md-danger, #ef4444); }
+
+.score-details-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.detail-box {
+    flex: 1 1 calc(50% - 4px);
+    background: var(--md-surface-variant, rgba(255,255,255,0.05));
+    border-radius: var(--md-radius-sm, 10px);
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-box .detail-label {
+    font-size: .7rem;
+    color: var(--md-on-surface-variant, #94a3b8);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+.detail-box .detail-value {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--md-on-surface, #1e293b);
+}
+
+.detail-box.success { border-left: 3px solid var(--md-success, #10b981); }
+.detail-box.success .detail-value { color: var(--md-success, #10b981); }
+.detail-box.danger  { border-left: 3px solid var(--md-danger, #ef4444); }
+.detail-box.danger  .detail-value { color: var(--md-danger, #ef4444); }
+.detail-box.info    { border-left: 3px solid var(--md-primary, #608a2d); }
+.detail-box.info    .detail-value { color: var(--md-primary, #608a2d); }
+
+/* ===== ANALISIS + TABEL ===== */
+.review-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-analysis-section,
+.table-review-section {
+    background: var(--md-surface, rgba(255,255,255,0.04));
+    border-radius: var(--md-radius-md, 14px);
+    border: 1px solid var(--md-outline, rgba(255,255,255,0.1));
+    box-shadow: var(--md-shadow-1);
+    padding: 14px 16px;
+}
+
+.category-analysis-section h3,
+.table-header-flex h3 {
+    font-size: .88rem;
+    color: var(--md-on-surface, #fff);
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.section-desc {
+    font-size: .74rem;
+    color: var(--md-on-surface-variant, #94a3b8);
+    margin-top: 2px;
+    margin-bottom: 12px;
+}
+
+.bars-grid  { display: flex; flex-direction: column; gap: 9px; }
+.bar-row    { display: flex; flex-direction: column; gap: 4px; }
+.bar-info-flex { display: flex; justify-content: space-between; font-size: .74rem; font-weight: 600; color: var(--md-on-surface-variant, #cbd5e1); }
+.bar-track  { height: 7px; background: var(--md-surface-variant, rgba(255,255,255,.08)); border-radius: 4px; overflow: hidden; }
+.bar-fill   { height: 100%; background: linear-gradient(90deg, var(--md-primary, #4e7a22), var(--md-secondary, #6fa832)); border-radius: 4px; transition: width 0.5s ease; }
+
+/* Tabel */
+.table-header-flex {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-legend-flex { display: flex; gap: 6px; }
+
+.badge-filter {
+    padding: 6px 12px;
+    font-size: .72rem;
+    font-weight: 600;
+    border-radius: var(--md-radius-sm, 8px);
+    cursor: pointer;
+    border: none;
+    background: var(--md-surface-variant, rgba(255,255,255,.06));
+    color: var(--md-on-surface-variant, #cbd5e1);
+    transition: background-color .18s ease;
+}
+.badge-filter:hover  { background: var(--md-outline, rgba(255,255,255,.12)); }
+.badge-filter.active { background: var(--md-primary, #3a5a1a); color: #fff; }
+
+.table-responsive-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--md-surface, rgba(255,255,255,0.03));
+    border-radius: var(--md-radius-sm, 10px);
+    border: 1px solid var(--md-outline, rgba(255,255,255,.08));
+    width: 100%;
+}
+
+.styled-review-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .8rem;
+}
+
+.styled-review-table th {
+    background: var(--md-surface-variant, rgba(255,255,255,.04));
+    color: var(--md-on-surface-variant, #94a3b8);
+    font-weight: 700;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--md-outline, rgba(255,255,255,.08));
+    position: sticky;
+    top: 0;
+}
+
+.styled-review-table td {
+    padding: 9px 10px;
+    color: var(--md-on-surface, #e2e8f0);
+    border-bottom: 1px solid var(--md-outline, rgba(255,255,255,.06));
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.styled-review-table tbody tr:last-child td { border-bottom: none; }
+
+.status-row-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: .68rem;
+    font-weight: 700;
+    border-radius: 5px;
+}
+.status-row-badge.correct-tag   { background: rgba(16,185,129,.16); color: var(--md-success, #10b981); }
+.status-row-badge.incorrect-tag { background: rgba(239,68,68,.16); color: var(--md-danger, #ef4444); }
+
+/* ===== DESKTOP: dua kolom, papan skor sticky ===== */
+@media (min-width: 900px) {
+    .review-container {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 20px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .score-summary-card {
+        width: 240px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 80px; /* Disesuaikan agar tidak tertutup header yang sekarang sticky */
+        flex-direction: column;
+    }
+
+    .score-details-grid { flex-direction: column; }
+    .detail-box { flex: none; }
+
+    .table-header-flex {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "moji_goi": [
+    {
+      "id": "N4-MG-001",
+      "question": "<ruby>明日<rt>あした</rt></ruby>の<ruby>旅行<rt>りょこう</rt></ruby>の（　　）はもう終わりましたか。カッコに入る最も適切な言葉を一つ選びなさい。",
+      "options": {
+        "A": "<ruby>準備<rt>じゅんび</rt></ruby>",
+        "B": "<ruby>紹介<rt>しょうかい</rt></ruby>",
+        "C": "<ruby>習慣<rt>しゅうかん</rt></ruby>"
+      },
+      "correct_answer": "A",
+      "explanation": "Persiapan untuk perjalanan besok diistilahkan dengan 「準備」."
+    },
+    {
+      "id": "N4-MG-002",
+      "question": "おなかが痛いので、病院で先生に<ruby>相談<rt>そうだん</rt></ruby>しました。「相談」の<ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものを一つ選びなさい。",
+      "options": {
+        "A": "しょうだん",
+        "B": "そうだん",
+        "C": "そんだん"
+      },
+      "correct_answer": "B",
+      "explanation": "Kanji 「相談」 dibaca dengan lafal 「そうだん」."
+    }
+  ],
+
+  "bunpou": [
+    {
+      "id": "N4-BP-001",
+      "question": "このペンはとても（　　）やすいです。カッコに入る最も適切な接続表現を一つ選びなさい。",
+      "options": {
+        "A": "<ruby>書<rt>か</rt></ruby>く",
+        "B": "<ruby>書<rt>か</rt></ruby>き",
+        "C": "<ruby>書<rt>か</rt></ruby>いて"
+      },
+      "correct_answer": "B",
+      "explanation": "Pola kalimat 「Masu-form (tanpa masu) + やすい」 digunakan untuk menunjukkan kemudahan melakukan sesuatu."
+    },
+    {
+      "id": "N4-BP-002",
+      "question": "日本の料理はおいしい（　　）どうか、食べてみてください。カッコに入る最も適切な助詞を一つ選びなさい。",
+      "options": {
+        "A": "か",
+        "B": "と",
+        "C": "が"
+      },
+      "correct_answer": "A",
+      "explanation": "Pola kalimat 「～かどうか」 digunakan saat menanyakan \"apakah... atau tidak\"."
+    }
+  ],
+
+  "dokkai": [
+    {
+      "id": "N4-DK-001",
+      "question": "<ruby>次<rt>つぎ</rt></ruby>のメモを読んで、質問に対する答えとして最も適切なものを一つ選びなさい。\n\n【メモ】\n田中さんへ\n今日の午後3時に、木村さんから電話がありました。「風邪をひいたので、今日の会議に出られなくなりました」とのことです。明日の午前中にもう一度連絡するそうです。\n小林より\n\n【質問】木村さんはなぜ今日の会議に出られませんか。",
+      "options": {
+        "A": "<ruby>体<rt>からだ</rt></ruby>の<ruby>調子<rt>ちょうし</rt></ruby>がよくないから。",
+        "B": "<ruby>仕事<rt>しごと</rt></ruby>が忙しくなったから。",
+        "C": "<ruby>電話<rt>でんわ</rt></ruby>をかける時間がないから。"
+      },
+      "correct_answer": "A",
+      "explanation": "Di dalam pesan tertulis \"風邪をひいたので\" (karena masuk angin/flu), yang menandakan kondisi fisiknya sedang tidak baik (体の調子がよくない)."
+    }
+  ]
+}

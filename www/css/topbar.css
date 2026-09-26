@@ -1,0 +1,333 @@
+/* css/topbar.css */
+
+/* Menghilangkan margin bawaan body agar tidak ada celah di pinggir layar */
+body {
+    margin: 0 !important;
+}
+
+/* ==================== 1. MODE TERANG (DEFAULT / LIGHT MODE) ==================== */
+.app-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    background-color: #ffffff !important; 
+    color: #1c1b1f !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-sizing: border-box;
+    
+    /* Mengatasi safe area di iOS/Android agar tidak tertutup status bar */
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(56px + env(safe-area-inset-top, 0px));
+    padding-left: 16px;
+    padding-right: 16px;
+
+    /* FIXED agar selalu rapat ke atas dan full kesamping di semua halaman */
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    
+    /* Disamakan menjadi 0.22s ease */
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.topbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1c1b1f !important; /* Warna teks judul gelap di Light Mode */
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    
+    /* Disamakan menjadi 0.22s ease */
+    transition: color 0.22s ease;
+}
+
+
+/* ==================== 2. MODE GELAP (DARK MODE OVERRIDES) ==================== */
+[data-theme="dark"] .app-topbar,
+.dark .app-topbar,
+.dark-theme .app-topbar,
+.dark-mode .app-topbar,
+body.dark .app-topbar,
+body.dark-theme .app-topbar,
+body.dark-mode .app-topbar {
+    background-color: #0f131a !important; /* Latar belakang gelap */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+.dark .topbar-title,
+.dark-theme .topbar-title,
+.dark-mode .topbar-title,
+[data-theme="dark"] .topbar-title,
+body.dark .topbar-title,
+body.dark-theme .topbar-title,
+body.dark-mode .topbar-title {
+    color: #ffffff !important; /* Warna teks judul putih di Dark Mode */
+}
+
+
+/* ==================== 3. PENGATURAN TATA LETAK ==================== */
+/* Penyesuaian jarak konten agar tidak tertutup oleh topbar */
+#view-root,
+main,
+.page-content,
+.container,
+.wrapper {
+    padding-top: calc(0px + env(safe-area-inset-top, 0px) + 12px) !important;
+    box-sizing: border-box;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-logo {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+/* ==========================
+   TOMBOL KAMUS — IKON SAJA
+   ========================== */
+
+/* Ikon kamus */
+.btn-kamus .icon-kamus,
+.btn-kamus .icon-kamus-line {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+}
+
+/* Dark Mode */
+.dark .btn-kamus,
+.dark-theme .btn-kamus,
+.dark-mode .btn-kamus,
+[data-theme="dark"] .btn-kamus,
+body.dark .btn-kamus,
+body.dark-theme .btn-kamus,
+body.dark-mode .btn-kamus {
+    color: #ffffff !important;
+}
+
+/* =========================================================
+   PENYELARASAN UKURAN TOPBAR GLOBAL (ANTI-BENTROK CSS)
+   ========================================================= */
+header.app-topbar .topbar-logo {
+    height: 32px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+}
+
+/* Menggunakan selektor spesifik untuk mengunci gaya judul Topbar */
+header.app-topbar .topbar-title,
+header.app-topbar h1.topbar-title {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important; /* Mereset margin-bottom dari kotoba.css */
+    padding: 0 !important; /* Mereset padding bawaan */
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+    text-shadow: none !important;
+}
+
+header.app-topbar .icon-kamus-line {
+    width: 28px !important;
+    height: 28px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2.2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    margin: 0 !important; /* Jarak antar ikon sekarang murni diatur oleh "gap" di .topbar-right, bukan margin per-ikon -- itu sebabnya jarak terlihat beda-beda di tiap halaman sebelumnya */
+}
+
+/* Memastikan perataan tengah vertikal + JARAK ANTAR IKON SERAGAM di semua halaman */
+header.app-topbar .topbar-left,
+header.app-topbar .topbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+}
+
+header.app-topbar .topbar-left {
+    flex: 1 1 auto !important;
+    min-width: 0 !important; /* Agar input search bisa menyusut wajar, tidak mendorong ikon kanan keluar */
+}
+
+/* ==================== TOMBOL TOPBAR (Kamus, Profil, Back) ====================
+   Satu sumber aturan untuk semua halaman -- sebelumnya index.html, kotoba.html,
+   dan dashboard.html masing-masing punya salinan aturan ini sendiri dengan nilai
+   padding/gap yang tidak sama, itulah sebabnya jarak ikon tampak berbeda di
+   tiap halaman. Sekarang cukup diatur di sini saja. */
+.btn-topbar,
+.btn-topbar-back {
+    background: none !important;
+    border: none !important;
+    color: #1c1b1f !important; /* Default warna gelap di Mode Terang */
+    cursor: pointer;
+    padding: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    transition: background-color 0.22s ease, color 0.22s ease !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+}
+
+.btn-topbar:hover,
+.btn-topbar-back:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .btn-topbar,
+[data-theme="dark"] .btn-topbar-back {
+    color: #ffffff !important; /* Paksa ikon berubah putih saat mode gelap */
+}
+
+[data-theme="dark"] .btn-topbar:hover,
+[data-theme="dark"] .btn-topbar-back:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Ikon Profil dibuat sedikit lebih kecil daripada ikon topbar lainnya */
+.btn-topbar-profile .icon-kamus-line {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+/* ==================== KOTAK SEARCH DI TOPBAR (Halaman Depan) ==================== */
+.topbar-search-box {
+    display: flex;
+    align-items: center; /* Diubah dari "left" menjadi "center" untuk meratakan vertikal */
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: var(--md-radius-pill, 999px);
+    padding: 0 14px;
+    height: 38px;
+    flex: 1;
+    max-width: 99%;
+    box-sizing: border-box;
+}
+
+[data-theme="dark"] .topbar-search-box,
+.dark .topbar-search-box,
+.dark-theme .topbar-search-box,
+.dark-mode .topbar-search-box {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.topbar-search-box svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    opacity: .7;
+}
+
+.topbar-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 0;
+}
+
+.topbar-search-box input::placeholder {
+    color: inherit;
+    opacity: .55;
+}
+
+/* ==================== DROPDOWN HASIL SEARCH (Topbar Halaman Depan) ==================== */
+.topbar-search-dropdown {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+    background: var(--md-surface, #ffffff);
+    border-bottom: 1px solid var(--md-outline, rgba(0,0,0,.08));
+    box-shadow: var(--md-shadow-2, 0 4px 14px rgba(0,0,0,.10));
+    z-index: 9998;
+    -webkit-overflow-scrolling: touch;
+}
+
+.topbar-search-dropdown.is-open {
+    display: block;
+}
+
+.topbar-search-item,
+.topbar-search-empty,
+.topbar-search-viewall {
+    padding: 12px 18px;
+    color: var(--md-on-surface, #0F172A);
+}
+
+.topbar-search-item {
+    cursor: pointer;
+    border-bottom: 1px solid var(--md-outline, rgba(0,0,0,.06));
+}
+
+.topbar-search-item:active {
+    background: var(--md-surface-variant, #F1F5F9);
+}
+
+.topbar-search-word {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.topbar-search-reading {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--md-on-surface-variant, #475569);
+}
+
+.topbar-search-meaning {
+    font-size: 12.5px;
+    color: var(--md-on-surface-variant, #475569);
+    margin-top: 2px;
+}
+
+.topbar-search-empty {
+    font-size: 13px;
+    color: var(--md-on-surface-variant, #94A3B8);
+    text-align: center;
+}
+
+.topbar-search-viewall {
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--md-primary, #0F172A);
+}
+
+.topbar-search-viewall:active {
+    background: var(--md-surface-variant, #F1F5F9);
+}

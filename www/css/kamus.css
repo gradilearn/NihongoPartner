@@ -1,0 +1,373 @@
+/*
+  kamus.css
+  Halaman Kamus (kamus.html). Mengikuti pola kotoba.html: satu dokumen,
+  dua "layar" (cari/list & detail kata) yang ditoggle lewat class .hidden.
+  Semua warna dari design-tokens.css supaya otomatis ikut tema light/dark.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--md-background, #F8FAFC);
+    color: var(--md-on-surface, #0F172A);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.kamus-page {
+    max-width: 640px;
+    margin: 0 auto;
+    /* 
+       Kompensasi jarak atas diselaraskan agar seragam dengan halaman lainnya
+       (56px tinggi Topbar + 16px Jarak Konten)
+    */
+    padding: calc(56px + env(safe-area-inset-top, 0px) + 16px) 16px 24px;
+}
+/* =========================
+   SEARCH BAR (sticky)
+========================= */
+.kamus-search-bar {
+    position: sticky;
+    top: calc(46px + env(safe-area-inset-top, 0px) + 16px);
+    z-index: 40;
+
+    /* --- PENAMBAHAN AGAR KOTAK LEBIH TERLIHAT & PREMIUM --- */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--md-surface-container, #F1F5F9) !important; /* Diubah ke variabel terang default */
+    border: 1.5px solid var(--md-outline, rgba(0, 0, 0, 0.12)) !important; /* Diubah ke pembatas terang default */
+    border-radius: 14px !important; /* Sudut melengkung halus */
+    padding: 2px 16px !important; /* Jarak aman konten di dalam kotak */
+    margin: 0px auto 18px!important;
+    max-width: 480px; /* Menyelaraskan dengan lebar form utama */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important; /* Efek bayangan ringan */
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+/* Efek menyala (glow) saat elemen input di dalam kotak sedang aktif/fokus */
+.kamus-search-bar:focus-within {
+    border-color: var(--md-primary, #3b82f6) !important; /* Border berubah warna mengikuti warna aksen utama */
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.15) !important; /* Glow halus */
+    background-color: var(--md-surface-container-high, #ffffff) !important; /* Diubah ke terang default saat aktif */
+}
+
+.kamus-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--md-on-surface, #0F172A);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 0; /* Sedikit menambah padding vertikal agar area klik lebih nyaman */
+}
+
+.kamus-search-bar input::placeholder {
+    color: var(--md-on-surface-variant, #8492a6); /* Warna placeholder dibuat sedikit lebih kontras agar mudah dibaca */
+    font-weight: 400;
+}
+
+.kamus-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--md-surface-variant, #e2e8f0);
+    color: var(--md-on-surface-variant, #475569);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.kamus-search-bar.has-query .kamus-search-clear {
+    display: flex;
+}
+
+.kamus-search-mode {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: var(--md-radius-sm, 8px);
+    background: var(--md-primary-container, #E0E7FF);
+    color: var(--md-on-primary-container, #1E1B4B);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+/* =========================
+   RESULTS LIST
+========================= */
+.kamus-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kamus-result-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--md-surface, #ffffff);
+    border-radius: var(--md-radius-md, 14px);
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: var(--md-shadow-1);
+    transition: background-color .15s ease, transform .1s ease;
+}
+
+.kamus-result-card:active {
+    transform: scale(.99);
+    background: var(--md-surface-variant, rgba(0,0,0,.06));
+}
+
+.kamus-result-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.kamus-result-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.kamus-result-word {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--md-on-surface, #0F172A);
+    line-height: 1.3;
+}
+
+.kamus-result-word .kanji-alt {
+    color: var(--md-on-surface-variant, #475569);
+    font-weight: 400;
+}
+
+.kamus-result-tag {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--md-secondary, #6366F1);
+}
+
+.kamus-result-meanings {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--md-on-surface-variant, #475569);
+    line-height: 1.5;
+}
+
+.kamus-result-meanings mark {
+    background: none;
+    color: var(--md-amber, #F59E0B);
+    font-weight: 700;
+}
+
+.kamus-jlpt-badge {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--md-radius-sm, 8px);
+    background: var(--md-danger, #DC2626);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.kamus-empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--md-on-surface-variant, #475569);
+}
+
+.kamus-empty-state .kamus-empty-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   DETAIL SCREEN
+========================= */
+.kamus-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.kamus-detail-header .btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--md-on-surface, #0F172A);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.kamus-detail-header .btn-icon:hover {
+    background: var(--md-surface-variant, rgba(0,0,0,.08));
+}
+
+.kamus-detail-header h1 {
+    flex: 1;
+    font-size: 28px;
+    font-weight: 700;
+    min-width: 0;
+}
+
+.kamus-detail-actions {
+    display: flex;
+    gap: 2px;
+}
+
+/* Tabs */
+.kamus-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--md-outline, rgba(0,0,0,.1));
+    margin: 12px 0 18px;
+}
+
+.kamus-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 4px;
+    border: none;
+    background: transparent;
+    color: var(--md-on-surface-variant, #475569);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.kamus-tab.is-active {
+    color: var(--md-primary, #6366F1);
+    border-bottom-color: var(--md-primary, #6366F1);
+}
+
+.kamus-tab-panel {
+    display: none;
+}
+
+.kamus-tab-panel.is-active {
+    display: block;
+    animation: kamus-fade-in .15s ease;
+}
+
+@keyframes kamus-fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.kamus-section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--md-amber, #F59E0B);
+    margin-bottom: 6px;
+}
+
+.kamus-section {
+    margin-bottom: 24px;
+}
+
+.kamus-reading-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--md-on-surface, #0F172A);
+}
+
+.kamus-romaji-text {
+    font-size: 13px;
+    color: var(--md-on-surface-variant, #475569);
+    margin-top: 2px;
+}
+
+.kamus-meaning-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kamus-meaning-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.kamus-meaning-flag {
+    flex-shrink: 0;
+    width: 22px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, #DC2626 50%, #fff 50%);
+}
+
+.kamus-definition-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--md-on-surface-variant, #475569);
+}
+
+/* Kanji tab */
+.kamus-kanji-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--md-surface, #ffffff);
+    border-radius: var(--md-radius-sm, 12px);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+}
+
+.kamus-kanji-char {
+    font-size: 32px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.kamus-kanji-info { min-width: 0; }
+.kamus-kanji-reading { font-size: 13px; color: var(--md-on-surface-variant, #475569); }
+.kamus-kanji-meaning { font-size: 14px; font-weight: 600; margin-top: 2px; }
+
+/* Phrases tab */
+.kamus-phrase-row {
+    background: var(--md-surface, #ffffff);
+    border-radius: var(--md-radius-sm, 12px);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+}
+
+.kamus-phrase-jp { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.kamus-phrase-reading { font-size: 12px; color: var(--md-on-surface-variant, #475569); margin-top: 2px; }
+.kamus-phrase-id { font-size: 14px; color: var(--md-amber, #F59E0B); margin-top: 6px; }
+
+.hidden { display: none !important; }

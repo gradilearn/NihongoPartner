@@ -1,0 +1,54 @@
+/*
+  reskin-kotoba.css
+  Lapisan override MODE GELAP untuk kotoba.html (kotoba.css).
+  Mode terang tidak berubah. Struktur/ID elemen tidak disentuh, jadi
+  kotoba.js tetap berjalan normal.
+*/
+
+[data-theme="dark"] body {
+    background: var(--md-background);
+}
+
+[data-theme="dark"] .container {
+    background: rgba(255,255,255,.04);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .card {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .kotoba { color: var(--md-on-surface); }
+
+[data-theme="dark"] .kotoba-item {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .penjelasan {
+    color: #c4c7c5;
+}
+
+[data-theme="dark"] .search-box input {
+    background: var(--md-surface);
+    color: var(--md-on-surface);
+    border-color: var(--md-outline);
+}
+
+[data-theme="dark"] .option {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+}
+
+[data-theme="dark"] .option:hover {
+    background: var(--md-primary-container);
+}
+
+[data-theme="dark"] .question { color: var(--md-on-surface); }
+[data-theme="dark"] .info { color: var(--md-on-surface-variant); }
+
+[data-theme="dark"] #selectionScreen {
+    margin-top: -37px !important; /* Gunakan tanda minus (-) untuk menarik konten ke atas */
+    padding-top: 0px !important;
+}
