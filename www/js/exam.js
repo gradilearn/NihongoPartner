@@ -413,7 +413,7 @@ function renderSoal() {
     }
 
     const questionElement = document.getElementById('question-text');
-    let isiSoal = soalAktif.question;
+    let isiSoal = (soalAktif.question || "").replace(/\n/g, "<br>");
 
     if (soalAktif.img) {
         isiSoal += `

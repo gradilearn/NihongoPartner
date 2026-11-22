@@ -400,7 +400,14 @@ function convertQuestion(
         explanation:
         question.explanation
         ||
-        ""
+        "",
+
+
+
+        img:
+        question.img
+        ||
+        null
 
     };
 

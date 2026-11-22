@@ -1387,6 +1387,47 @@
                 {
                     id: "n3-04",
                     title: "Pelajaran 4: Agar / Supaya & Seperti (〜ように / 〜ような)",
+                    infografis: {
+                        pola: "〜ように",
+                        level: "N3",
+                        subtitle: "Agar / Supaya / Sehingga",
+                        arti: [
+                            "Digunakan untuk menyatakan tujuan atau harapan agar sesuatu terjadi.",
+                            "Berarti \"agar, supaya, sehingga\".",
+                            "Bisa digunakan untuk tindakan seseorang maupun keadaan.",
+                            "Sering digunakan dalam kehidupan sehari-hari, ujian JLPT, tulisan formal, maupun percakapan."
+                        ],
+                        pattern: [
+                            { pola: "V (bentuk kamus) + ように", ket: "Agar melakukan sesuatu" },
+                            { pola: "ない + ように", ket: "Agar tidak melakukan sesuatu" },
+                            { pola: "い + ように", ket: "Agar suatu keadaan menjadi ..." },
+                            { pola: "な + ように", ket: "Agar suatu keadaan menjadi ... (untuk kata sifat な)" },
+                            { pola: "N + の + ように", ket: "Agar suatu benda/hal menjadi ..." }
+                        ],
+                        contoh: [
+                            { jp: "合格できるように頑張ります。", romaji: "goukaku dekiru you ni ganbarimasu.", id: "Saya akan berusaha agar bisa lulus." },
+                            { jp: "健康でいられるように運動しています。", romaji: "kenkou de irareru you ni undou shite imasu.", id: "Saya berolahraga agar tetap sehat." },
+                            { jp: "忘れないようにメモを取りました。", romaji: "wasurenai you ni memo o torimashita.", id: "Saya mencatat agar tidak lupa." },
+                            { jp: "早く着けるように、朝早く出発します。", romaji: "hayaku tsukeru you ni, asa hayaku shuppatsu shimasu.", id: "Saya berangkat lebih pagi agar bisa sampai lebih cepat." },
+                            { jp: "失敗しないように気をつけてください。", romaji: "shippai shinai you ni ki o tsukete kudasai.", id: "Tolong berhati-hati agar tidak gagal." },
+                            { jp: "日本語が上手になるように毎日勉強します。", romaji: "nihongo ga jouzu ni naru you ni mainichi benkyou shimasu.", id: "Saya belajar setiap hari agar mahir bahasa Jepang." },
+                            { jp: "静かな環境になるように努力しています。", romaji: "shizuka na kankyou ni naru you ni doryoku shite imasu.", id: "Saya berusaha agar menjadi lingkungan yang tenang." },
+                            { jp: "雨が降らないように祈ります。", romaji: "ame ga furanai you ni inorimasu.", id: "Saya berdoa agar hujan tidak turun." },
+                            { jp: "みんなが理解できるように説明します。", romaji: "minna ga rikai dekiru you ni setsumei shimasu.", id: "Saya akan menjelaskan agar semua bisa memahami." },
+                            { jp: "将来の夢を叶えられるように頑張りたいです。", romaji: "shourai no yume o kanaerareru you ni ganbaritai desu.", id: "Saya ingin berusaha agar dapat mewujudkan cita-cita saya." }
+                        ],
+                        catatan: [
+                            "〜ように menyatakan tujuan atau harapan.",
+                            "Untuk bentuk negatif, gunakan ない + ように.",
+                            "Untuk kata sifat い dan な, gunakan い/な + ように.",
+                            "Sering muncul di JLPT N3 dalam bacaan dan tata bahasa.",
+                            "Bisa diikuti kata kerja lain seperti する, します, しています."
+                        ],
+                        negatif: [
+                            { jp: "遅れないようにします。", romaji: "okurenai you ni shimasu.", id: "Saya akan berusaha agar tidak terlambat." },
+                            { jp: "風邪をひかないように気をつけます。", romaji: "kaze o hikanai you ni ki o tsukemasu.", id: "Saya akan berhati-hati agar tidak masuk angin." }
+                        ]
+                    },
                     content: '<div class="materi-body">' +
 
                         '<h3>1. Menyatakan Tujuan atau Hasil yang Diinginkan (〜ように)</h3>' +
@@ -5893,6 +5934,29 @@
                 'color: var(--md-on-surface-variant, #475569);' +
             '}' +
             
+            /* TAMPILAN MATERI INFOGRAFIS (Arti, Pola, Contoh, Catatan, Negatif) */
+            '.ig-hero{text-align:center;margin:0 0 16px 0;}' +
+            '.ig-pola{font-size:2rem;font-weight:800;line-height:1.2;margin:0;color:var(--md-on-surface,#0F172A);}' +
+            '.ig-badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:.7rem;font-weight:700;vertical-align:middle;background:rgba(96,138,45,.15);color:var(--md-primary,#4d7c0f);border:1px solid rgba(96,138,45,.3);}' +
+            '.ig-sub{display:inline-block;margin-top:8px;padding:4px 16px;border-radius:999px;background:rgba(96,138,45,.12);font-weight:700;font-size:.85rem;color:var(--md-on-surface,#0F172A);}' +
+            '.ig-sec{margin:0 0 14px 0;border:1.5px solid rgba(96,138,45,.35);border-radius:14px;overflow:hidden;}' +
+            '.ig-sec-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(96,138,45,.14);font-weight:700;font-size:.95rem;color:var(--md-on-surface,#0F172A);}' +
+            '.ig-num{width:22px;height:22px;border-radius:50%;background:#5f9a2f;color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}' +
+            '.ig-body{padding:6px 12px;}' +
+            '.ig-list{margin:6px 0;padding-left:18px;color:var(--md-on-surface-variant,#475569);font-size:.9rem;line-height:1.55;}' +
+            '.ig-list li{margin:5px 0;}' +
+            '.ig-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(127,127,127,.3);}' +
+            '.ig-row:last-child{border-bottom:none;}' +
+            '.ig-rown{min-width:20px;font-weight:700;color:#5f9a2f;font-size:.9rem;}' +
+            '.ig-row-main{flex:1;min-width:0;}' +
+            '.ig-jp{font-weight:700;font-size:1rem;line-height:1.5;word-break:break-word;color:var(--md-on-surface,#0F172A);}' +
+            '.ig-romaji{font-style:italic;font-size:.8rem;opacity:.75;line-height:1.4;color:var(--md-on-surface-variant,#475569);}' +
+            '.ig-id{font-size:.88rem;line-height:1.45;color:var(--md-on-surface-variant,#475569);}' +
+            '.ig-neg{border-color:rgba(220,53,69,.4);}' +
+            '.ig-neg .ig-sec-head{background:rgba(220,53,69,.12);}' +
+            '.ig-neg .ig-num{background:#dc3545;}' +
+            '.ig-neg .ig-rown{color:#dc3545;}' +
+
             /* ATURAN OVERRIDE UNTUK MENYEMBUNYIKAN BOTTOM NAVIGASI */
             'body.hide-nav-override .md-bottom-nav {' +
                 'display: none !important;' +
@@ -5901,6 +5965,82 @@
                 'padding-bottom: 0 !important;' +
             '}';
         document.head.appendChild(style);
+    }
+
+    // ------------------------------------------------------------
+    // RENDER MATERI FORMAT INFOGRAFIS
+    // Dipakai jika sebuah bab memiliki properti `infografis`.
+    // Bab tanpa properti ini tetap tampil memakai `content` seperti biasa.
+    // ------------------------------------------------------------
+    function igEsc(str) {
+        return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    function renderInfografis(ig) {
+        var secNo = 0;
+
+        function section(title, bodyHtml, extraClass) {
+            secNo++;
+            return '<div class="ig-sec ' + (extraClass || "") + '">' +
+                '<div class="ig-sec-head"><span class="ig-num">' + secNo + '</span>' + igEsc(title) + '</div>' +
+                '<div class="ig-body">' + bodyHtml + '</div>' +
+            '</div>';
+        }
+
+        function exampleRows(list) {
+            return list.map(function (ex, i) {
+                return '<div class="ig-row">' +
+                    '<div class="ig-rown">' + (i + 1) + '</div>' +
+                    '<div class="ig-row-main">' +
+                        '<div class="ig-jp">' + igEsc(ex.jp) + '</div>' +
+                        (ex.romaji ? '<div class="ig-romaji">' + igEsc(ex.romaji) + '</div>' : '') +
+                        '<div class="ig-id">' + igEsc(ex.id) + '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join("");
+        }
+
+        var html = '<div class="ig-hero">' +
+            '<h3 class="ig-pola">' + igEsc(ig.pola) +
+                (ig.level ? '<span class="ig-badge">' + igEsc(ig.level) + '</span>' : '') +
+            '</h3>' +
+            (ig.subtitle ? '<div class="ig-sub">' + igEsc(ig.subtitle) + '</div>' : '') +
+        '</div>';
+
+        if (ig.arti && ig.arti.length) {
+            html += section("Arti & Fungsi",
+                '<ul class="ig-list">' + ig.arti.map(function (t) { return '<li>' + igEsc(t) + '</li>'; }).join("") + '</ul>');
+        }
+
+        if (ig.pattern && ig.pattern.length) {
+            html += section("Pola Kalimat", ig.pattern.map(function (p, i) {
+                return '<div class="ig-row">' +
+                    '<div class="ig-rown">' + (i + 1) + '</div>' +
+                    '<div class="ig-row-main">' +
+                        '<div class="ig-jp">' + igEsc(p.pola) + '</div>' +
+                        '<div class="ig-id">' + igEsc(p.ket) + '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join(""));
+        }
+
+        if (ig.contoh && ig.contoh.length) {
+            html += section("Contoh Kalimat", exampleRows(ig.contoh));
+        }
+
+        if (ig.catatan && ig.catatan.length) {
+            html += section("Catatan Penting",
+                '<ul class="ig-list">' + ig.catatan.map(function (t) { return '<li>' + igEsc(t) + '</li>'; }).join("") + '</ul>');
+        }
+
+        if (ig.negatif && ig.negatif.length) {
+            html += section("Contoh Negatif", exampleRows(ig.negatif), "ig-neg");
+        }
+
+        return html;
     }
 
     function render(container) {
@@ -5988,7 +6128,7 @@
                             '<h2>' + chapter.title + '</h2>' +
                         '</div>' +
                         '<div class="materi-card-body">' +
-                            chapter.content +
+                            (chapter.infografis ? renderInfografis(chapter.infografis) : chapter.content) +
                         '</div>' +
                     '</div>' +
                 '</div>';

@@ -176,6 +176,7 @@
 
     <!-- HAFALAN (Flashcard) -->
     <div id="hafalanBox" class="card" onclick="flashAction()">
+      <div class="kt-head" id="hafalanHead" style="display:none;"><div class="kt-progress"><div class="kt-progress-fill" id="hafalanProgressFill"></div></div><span class="kt-sesi-text">Sesi</span><div class="kt-sesi-dd" id="hafalanSesiDD"></div></div>
       <div class="kotoba" id="kotobaText"></div>
       <div class="arti" id="artiText"></div>
       <div class="penjelasan" id="penjelasanText"></div>
@@ -198,10 +199,11 @@
     <!-- LATIHAN -->
     <div id="latihanBox" class="card hidden">
       <div class="info">
-        <b>Sesi:</b> <span id="sessionText">1</span>/5
+        <b>Sesi:</b> <span id="sessionText">1</span>/<span id="sessionTotal">5</span>
         |
-        <b>Soal:</b> <span id="questionNumber">1</span>/20
+        <b>Soal:</b> <span id="questionNumber">1</span>/<span id="questionTotal">20</span>
       </div>
+      <div class="kt-head" id="latihanHead" style="display:none;"><div class="kt-progress"><div class="kt-progress-fill" id="latihanProgressFill"></div></div><span class="kt-sesi-text">Sesi</span><div class="kt-sesi-dd" id="latihanSesiDD"></div></div>
       <div class="question" id="questionText"></div>
       <div id="optionsBox"></div>
     </div>

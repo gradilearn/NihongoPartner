@@ -2,15 +2,15 @@
     "kaigo_no_kotoba": [
         {
             "id": "KOTOBA-001",
-            "question": "これは日本語で何と言いますか。[Gambar: tangan dengan lingkaran merah di pergelangan tangan]",
+            "question": "これは日本語で何と言いますか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-001.png",
             "options": {
                 "A": "足首",
                 "B": "腕",
                 "C": "手首",
                 "D": "上肢"
             },
-            "correct_answer": "C",
-            "image_placeholder": true
+            "correct_answer": "C"
         },
         {
             "id": "KOTOBA-002",
@@ -25,27 +25,27 @@
         },
         {
             "id": "KOTOBA-003",
-            "question": "これは日本語で何と言いますか。[Gambar: kursi toilet portabel]",
+            "question": "これは日本語で何と言いますか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-003.png",
             "options": {
                 "A": "ガーグルベースン",
                 "B": "シルバーカー",
                 "C": "アームサポート",
                 "D": "ポータブルトイレ"
             },
-            "correct_answer": "D",
-            "image_placeholder": true
+            "correct_answer": "D"
         },
         {
             "id": "KOTOBA-004",
-            "question": "これはどんな介助ですか。[Gambar: petugas membantu lansia berjalan menuju pintu bertuliskan トイレ]",
+            "question": "これはどんな介助ですか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-004.png",
             "options": {
                 "A": "更衣",
                 "B": "服薬",
                 "C": "排泄",
                 "D": "就寝"
             },
-            "correct_answer": "C",
-            "image_placeholder": true
+            "correct_answer": "C"
         },
         {
             "id": "KOTOBA-005",
@@ -82,15 +82,15 @@
         },
         {
             "id": "KOTOBA-008",
-            "question": "正しい答えを選んでください。\n＿＿＿＿＿しないように、周りの者を片付けましょう。[Gambar: dua ilustrasi lansia terjatuh/tersandung]",
+            "question": "正しい答えを選んでください。\n＿＿＿＿＿しないように、周りの者を片付けましょう。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-008.png",
             "options": {
                 "A": "落ちる",
                 "B": "病気",
                 "C": "転倒",
                 "D": "転落"
             },
-            "correct_answer": "C",
-            "image_placeholder": true
+            "correct_answer": "C"
         },
         {
             "id": "KOTOBA-009",
@@ -116,27 +116,27 @@
         },
         {
             "id": "KOTOBA-011",
-            "question": "この体の部分何と言いますか。[Gambar: lengan bawah/tangan]",
+            "question": "この体の部分何と言いますか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-011.png",
             "options": {
                 "A": "頸部",
                 "B": "下肢",
                 "C": "臀部",
                 "D": "上肢"
             },
-            "correct_answer": "D",
-            "image_placeholder": true
+            "correct_answer": "D"
         },
         {
             "id": "KOTOBA-012",
-            "question": "これはどんな介助ですか。[Gambar: petugas membantu lansia memakai/melepas jaket]",
+            "question": "これはどんな介助ですか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-012.png",
             "options": {
                 "A": "着脱介助",
                 "B": "排泄介助",
                 "C": "入浴介助",
                 "D": "食事介助"
             },
-            "correct_answer": "A",
-            "image_placeholder": true
+            "correct_answer": "A"
         },
         {
             "id": "KOTOBA-013",
@@ -195,15 +195,15 @@
         },
         {
             "id": "KOTOBA-018",
-            "question": "これはどんな介助ですか。[Gambar: petugas membantu lansia berjalan dengan tongkat]",
+            "question": "これはどんな介助ですか。",
+            "img": "data/kaigo_jp/gambar/KOTOBA-022.png",
             "options": {
                 "A": "起床",
                 "B": "歩行",
                 "C": "移乗",
                 "D": "排泄"
             },
-            "correct_answer": "B",
-            "image_placeholder": true
+            "correct_answer": "B"
         },
         {
             "id": "KOTOBA-019",
@@ -322,7 +322,7 @@
         },
         {
             "id": "KAIWA-006",
-            "question": "（　）の中に入る言葉を選んで下さい。\n介護職：一人で便座に座れますか。\n田中：はい、大丈夫です。このボタンは何ですか。\n介護職：呼び出しボタンです。職員を呼ぶ時、使います。\n私は外にいます。排泄が終わったら、（　）。",
+            "question": "（　）の中に入る言葉を選んで下さい。\n介護職：一人で便座に座れますか。\n田中：はい、大丈夫です。このボタンは何ですか。\n介護職：呼び出しボタンです。職員を呼ぶ時、使います。私は外にいます。排泄が終わったら、（　）。",
             "options": {
                 "A": "ボタンを押して、ドアを開けて下さい。",
                 "B": "ボタンを押して、ドアを閉めて下さい。",
@@ -429,7 +429,7 @@
                 "D": "ご利用者は介護にあなたと歌って良かったと言った。"
             },
             "correct_answer": "B",
-            "_note": "Soal minta jawaban yang TIDAK benar. B salah karena justru petugaslah yang mengajak ご利用者, bukan sebaliknya."
+            "_note": "Soal minta jawaban yang TIDAK benar. B salah karena justru petugaslah yang mengajak ご利用者, bukan sebaliknya。"
         },
         {
             "id": "KAIWA-016",
@@ -685,7 +685,7 @@
                 "D": "左側から服を着ます。"
             },
             "correct_answer": "A",
-            "_note": "Berdasarkan prinsip dasar kaigo 'dress affected side first' (脱健着患) karena sisi kanan lumpuh."
+            "_note": "Berdasarkan prinsip dasar kaigo 'dress affected side first' (脱健着患) karena sisi kanan lumpuh。"
         },
         {
             "id": "BUNSHO-019",
