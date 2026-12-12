@@ -1,0 +1,72 @@
+name: Build APK
+
+# Dijalankan manual (Actions -> Build APK -> Run workflow) atau otomatis saat bagian native berubah.
+# Perubahan isi web biasa (folder www) TIDAK perlu build APK: cukup lewat workflow "Live Update".
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Pasang debug keystore tetap (agar APK bisa menimpa APK lama)
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then
+            echo "::warning::Secret DEBUG_KEYSTORE_B64 belum diisi. APK memakai kunci acak dan tidak bisa menimpa APK yang sudah terpasang."
+            exit 0
+          fi
+          mkdir -p ~/.android
+          echo "$KS" | base64 -d > ~/.android/debug.keystore
+
+      - name: Install dependensi dan sinkron Capacitor
+        run: |
+          npm ci
+          npx cap sync android
+
+      - name: Terima lisensi Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build APK debug
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Simpan APK sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NihongoPartner-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Terbitkan APK di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk NihongoPartner.apk
+          gh release create "apk-${{ github.run_number }}" NihongoPartner.apk \
+            --title "APK build #${{ github.run_number }}" \
+            --notes "Dibuild otomatis dari commit ${{ github.sha }}"
