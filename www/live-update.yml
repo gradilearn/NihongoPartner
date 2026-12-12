@@ -1,0 +1,45 @@
+name: Live Update
+
+# Setiap push yang menyentuh folder www/ -> buat paket web + version.json di GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ["www/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buat paket web dan version.json
+        run: |
+          VER="1.0.${{ github.run_number }}"
+          BASE="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          mkdir _site
+          # index.html harus berada di root zip
+          (cd www && zip -qr "../_site/www-$VER.zip" . -x ".vscode/*")
+          printf '{"version":"%s","url":"%s/www-%s.zip"}\n' "$VER" "$BASE" "$VER" > _site/version.json
+          cat _site/version.json
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

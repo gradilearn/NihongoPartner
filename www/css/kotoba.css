@@ -145,9 +145,9 @@ h1 {
   cursor: pointer;
   user-select: none;
   transition: transform 0.12s ease, box-shadow 0.15s ease;
-  min-height: 330px;     /* Mengatur kotak menjadi lebih tinggi ke bawah (bisa Anda ubah nilainya) */
+  min-height: 340px;     /* Mengatur kotak menjadi lebih tinggi ke bawah (bisa Anda ubah nilainya) */
   padding-top: 32px;     /* Menambah ruang kosong di atas teks */
-  padding-bottom: 40px;  /* Menambah ruang kosong di bawah teks */
+  padding-bottom: 20px;  /* Menambah ruang kosong di bawah teks */
 }
 
 #hafalanBox:hover {
@@ -173,7 +173,7 @@ h1 {
 }
 
 ruby rt {
-  font-size: 20px;
+  font-size: 15px;
   color: var(--md-on-surface-variant, #475569);
 }
 
