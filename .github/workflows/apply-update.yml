@@ -1,0 +1,64 @@
+name: Apply Update
+
+on:
+  push:
+    branches: [main]
+    paths: ["updates/*.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: apply-update
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Terapkan zip pembaruan
+        id: apply
+        run: |
+          shopt -s nullglob
+          zips=(updates/*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "native=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            unzip -o -q "$z" -x ".github/*" "__MACOSX/*"
+            git rm -q "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "native=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "Terapkan update dari zip"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          if git diff --name-only HEAD~1 HEAD | grep -qE '^(android/|capacitor\.config\.json|package(-lock)?\.json)'; then
+            echo "native=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "native=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Jalankan Live Update
+        if: steps.apply.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live-update.yml --ref main
+
+      - name: Jalankan Build APK (hanya jika bagian native berubah)
+        if: steps.apply.outputs.native == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-apk.yml --ref main
