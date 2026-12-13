@@ -27,7 +27,7 @@ const KOTOBA_SESI_REVIEW = 5;
     const st = document.createElement("style");
     st.id = "style-kotoba-session-ui";
     st.textContent =
-        ".kt-head{display:flex;align-items:center;gap:10px;height:24px;margin-bottom:12px;}" +
+        ".kt-head{display:flex;align-items:center;gap:10px;height:24px;margin:-6px 2px 14px;}" +
         ".kt-sesi-label{flex:none;min-width:76px;text-align:right;font-size:11px;font-weight:700;opacity:.75;white-space:nowrap;font-variant-numeric:tabular-nums;}" +
         ".kt-sesi-text{flex:none;font-size:11px;font-weight:700;opacity:.75;margin-right:-4px;}" +
         ".kt-sesi-dd{flex:none;position:relative;width:68px;}" +
@@ -37,9 +37,6 @@ const KOTOBA_SESI_REVIEW = 5;
         ".kt-sesi-item{padding:7px 8px;font-size:12px;font-weight:700;text-align:center;cursor:pointer;color:var(--md-on-surface,#0F172A);}" +
         ".kt-sesi-item.active{background:rgba(96,138,45,.25);}" +
         ".kt-progress{flex:1;height:6px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;}" +
-        "#hafalanBox{position:relative;}" +
-        "#hafalanBox .kt-head, #latihanBox .kt-head{position:absolute;top:14px;left:16px;right:16px;margin:0;}" +
-        "#latihanBox{position:relative;padding-top:44px;}" +
         ".option.kt-correct-pop{animation:ktCorrectPop .5s ease;}" +
         ".option.kt-correct-pop::after{content:' \\2713';font-weight:700;}" +
         "@keyframes ktCorrectPop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(40,167,69,.55);}35%{transform:scale(1.04);}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(40,167,69,0);}}" +
@@ -199,6 +196,9 @@ function openSesiList(dd) {
         const cr = card.getBoundingClientRect();
         const dr = dd.getBoundingClientRect();
         maxH = Math.min(200, cr.bottom - dr.bottom - 4 - 12);
+    } else {
+        const dr = dd.getBoundingClientRect();
+        maxH = Math.min(200, window.innerHeight - dr.bottom - 80);
     }
     list.style.maxHeight = Math.max(72, maxH) + "px";
 
@@ -215,7 +215,7 @@ function syncSesiSelects(force) {
         document.addEventListener("click", closeSesiLists);
     }
 
-    ["hafalanSesiDD", "latihanSesiDD"].forEach(id => {
+    ["kotobaSesiDD"].forEach(id => {
         const dd = document.getElementById(id);
         if (!dd) return;
 
@@ -284,34 +284,68 @@ function selectSesi(n) {
     syncSesiSelects();
 }
 
-function updateHafalanSesiInfo() {
-    const head = document.getElementById("hafalanHead");
-    const fill = document.getElementById("hafalanProgressFill");
+function isShown(id) {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains("hidden");
+}
+
+// Baris bar progres + dropdown sesi (di luar kartu) hanya tampil di tab Hafalan/Latihan
+function refreshSesiHead() {
+    const head = document.getElementById("kotobaSesiHead");
     if (!head) return;
-    if (isSessionMode() && hafalanDeck.length > 0) {
-        head.style.display = "flex";
-        syncSesiSelects();
-        if (fill) fill.style.width = Math.round(((flashIndex + 1) / hafalanDeck.length) * 100) + "%";
-    } else {
-        head.style.display = "none";
+    const aktif = isSessionMode() && (isShown("hafalanBox") || isShown("latihanBox"));
+    head.style.display = aktif ? "flex" : "none";
+}
+
+// Pantau perpindahan tab (kelas "hidden") agar baris sesi ikut tampil/sembunyi dan bar menyesuaikan
+let sesiObserver = null;
+let sesiObservedEl = null;
+function bindSesiObserver() {
+    const box = document.getElementById("hafalanBox");
+    if (!box || box === sesiObservedEl || typeof MutationObserver === "undefined") return;
+    if (sesiObserver) sesiObserver.disconnect();
+    sesiObservedEl = box;
+    sesiObserver = new MutationObserver(() => {
+        refreshSesiHead();
+        if (isShown("latihanBox")) {
+            updateLatihanProgress(currentQuestion);
+        } else if (isShown("hafalanBox")) {
+            updateHafalanSesiInfo();
+        }
+    });
+    ["hafalanBox", "latihanBox", "kotobaListBox", "resultBox"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) sesiObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+}
+
+// Bar progres hafalan = kartu yang sedang dibuka / total kartu sesi
+function updateHafalanSesiInfo() {
+    bindSesiObserver();
+    refreshSesiHead();
+    if (!(isSessionMode() && hafalanDeck.length > 0)) return;
+    syncSesiSelects();
+    const fill = document.getElementById("kotobaProgressFill");
+    if (fill && isShown("hafalanBox")) {
+        fill.style.width = Math.round(((flashIndex + 1) / hafalanDeck.length) * 100) + "%";
     }
 }
 
 // Bar progres latihan = soal yang sudah dijawab / total soal sesi
 function updateLatihanProgress(answered) {
-    const head = document.getElementById("latihanHead");
-    const fill = document.getElementById("latihanProgressFill");
+    bindSesiObserver();
+    refreshSesiHead();
     const latihanBox = document.getElementById("latihanBox");
     const oldInfo = latihanBox ? latihanBox.querySelector(".info") : null;
-    if (!head || !fill) return;
     if (isSessionMode() && latihanData.length > 0) {
-        head.style.display = "flex";
         if (oldInfo) oldInfo.style.display = "none"; // keterangan Sesi/Soal diganti bar progres
         syncSesiSelects();
-        fill.style.width = Math.round((answered / latihanData.length) * 100) + "%";
-    } else {
-        head.style.display = "none";
-        if (oldInfo) oldInfo.style.display = "";
+        const fill = document.getElementById("kotobaProgressFill");
+        if (fill && isShown("latihanBox")) {
+            fill.style.width = Math.round((answered / latihanData.length) * 100) + "%";
+        }
+    } else if (oldInfo) {
+        oldInfo.style.display = "";
     }
 }
 

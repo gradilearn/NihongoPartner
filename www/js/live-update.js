@@ -1,4 +1,4 @@
-﻿// js/live-update.js
+// js/live-update.js
 // Pembaruan isi web (HTML/JS/CSS/JSON) langsung di dalam aplikasi, tanpa instal ulang APK.
 // Membutuhkan plugin @capgo/capacitor-updater (mode manual) dan version.json dari GitHub Pages.
 (function () {
@@ -65,8 +65,12 @@
     U.download({ url: info.url, version: info.version })
       .then(function (bundle) { return U.set(bundle); }) // aplikasi dimuat ulang dengan versi baru
       .catch(function (err) {
-        console.warn("[LiveUpdate] Gagal:", err);
-        showBanner("Pembaruan gagal diunduh. Coba lagi nanti.", [
+        var detail = "";
+        try {
+          detail = (err && (err.message || err.error || err.code)) || JSON.stringify(err) || String(err);
+        } catch (e) { detail = String(err); }
+        console.warn("[LiveUpdate] Gagal:", detail, "| url:", info.url);
+        showBanner("Gagal mengunduh: " + detail, [
           { label: "Tutup", onClick: removeBanner }
         ]);
       });
